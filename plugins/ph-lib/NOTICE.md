@@ -1,9 +1,9 @@
 # NOTICE
 
-All thirteen skills in `ph-lib` derive from MIT-licensed upstream work. All
+All fourteen skills in `ph-lib` derive from MIT-licensed upstream work. All
 upstream copyright notices and license terms are preserved.
 
-Seven are forked from [pstack-claude](https://github.com/michael-denyer/pstack-claude)
+Eight are forked from [pstack-claude](https://github.com/michael-denyer/pstack-claude)
 at `a0a531f` (v0.9.27), Michael Denyer's port of
 Lauren Tan's (poteto) Cursor `pstack` plus skills from Cursor's `cursor-team-kit`.
 The other six derive from [Matt Pocock's skills](https://github.com/mattpocock/skills).
@@ -33,6 +33,7 @@ pstack-claude path sits under `plugins/pstack/`, shortened to `…/` below.
 | `skills/operator-tools/bro/` | cursor/plugins/pstack | `…/skills/bro/` | (c) 2026 Lauren Tan | MIT — [LICENSE-pstack](../../LICENSE-pstack) | tracked |
 | `skills/operator-tools/recall/` | cursor/plugins/pstack | `…/skills/recall/` | (c) 2026 Lauren Tan | MIT — [LICENSE-pstack](../../LICENSE-pstack) | tracked |
 | `skills/operator-tools/reflect/` | cursor/plugins/pstack | `…/skills/reflect/` | (c) 2026 Lauren Tan | MIT — [LICENSE-pstack](../../LICENSE-pstack) | tracked |
+| `skills/operator-tools/sitrep/` | cursor/plugins/pstack | `…/skills/ketchup/` | (c) 2026 Lauren Tan | MIT — [LICENSE-pstack](../../LICENSE-pstack) | tracked |
 | `skills/operator-tools/what-did-i-get-done/` | cursor/plugins/cursor-team-kit | `…/skills/what-did-i-get-done/` | (c) 2026 Cursor | MIT — [LICENSE-cursor-team-kit](../../LICENSE-cursor-team-kit) | tracked |
 
 `recall` does not appear in upstream's own NOTICE tables, but `CHANGES.md`
@@ -72,7 +73,9 @@ in this plugin:
 - Frontmatter: the five imported operator tools gained
   `disable-model-invocation: true`, and their descriptions were rewritten as
   human-facing one-liners with trigger lists stripped, per this repository's
-  convention for user-invoked skills.
+  convention for user-invoked skills. `sitrep` also gained
+  `disable-model-invocation: true`, but keeps upstream's description with only
+  the command renamed, so it stays a clean port.
 - `reflect`: the stamped `## Models` section, which named Claude model slugs and
   pointed at upstream's generator, was replaced with a `## Fan-out` section
   stating a fixed four agents on the `judgment` tier. Tiers name an effort rung
@@ -84,7 +87,12 @@ in this plugin:
   carry, was redirected to `writing-for-agents`.
 - `automate-me`, `reflect`: Codex platform-mapping links were removed; the
   referenced file is not part of this fork.
-- Portability sidecars (`agents/openai.yaml`) were added to all seven.
+- `sitrep`: renamed from upstream `ketchup`, with its two self-references
+  updated. It adds one section, "Where the pictures go", and its
+  `references/HTML-PAGE.md` scaffold, which put a sitrep's visuals on a scratch
+  HTML page under `.audit/` because a terminal cannot render them. The rest of
+  the body is upstream's, so upstream changes still port to it.
+- Portability sidecars (`agents/openai.yaml`) were added to all eight.
 - Layout: companion files that Pocock's upstream keeps beside `SKILL.md` live in
   each skill's `references/` directory here, under their upstream filenames:
   `codebase-design`'s `DEEPENING.md` and `DESIGN-IT-TWICE.md`,

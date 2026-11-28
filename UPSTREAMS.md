@@ -6,7 +6,7 @@ by hand. This page shows where each one stands. The record behind it is
 
 | Upstream | What it is | Feeds |
 | --- | --- | --- |
-| pstack-claude | Michael Denyer's port of Lauren Tan's (poteto) Cursor `pstack`, plus skills from Cursor's `cursor-team-kit` | Most of `ph-build`, seven `ph-lib` skills |
+| pstack-claude | Michael Denyer's port of Lauren Tan's (poteto) Cursor `pstack`, plus skills from Cursor's `cursor-team-kit` | Most of `ph-build`, eight `ph-lib` skills |
 | pocock-skills | Matt Pocock's `skills` repository | Eleven `ph-plan` skills, six `ph-build` skills, six `ph-lib` skills |
 
 ## Pins
