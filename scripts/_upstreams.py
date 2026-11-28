@@ -44,6 +44,7 @@ class Candidate(TypedDict):
     name: str
     decision: Decision
     ticket: NotRequired[str]
+    reason: NotRequired[str]
 
 
 # `from` is a keyword, so this one needs the functional form.
@@ -209,4 +210,6 @@ def _candidate_problems(where: str, value: Any) -> list[str]:
         out.append(f"{where}.decision must be one of {', '.join(sorted(DECISIONS))}")
     if decision == "owed" and not isinstance(candidate.get("ticket"), str):
         out.append(f"{where}: an owed candidate needs a ticket")
+    if "reason" in candidate and not isinstance(candidate["reason"], str):
+        out.append(f"{where}.reason must be a string")
     return out
