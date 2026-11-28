@@ -23,9 +23,9 @@ current Pin is in [UPSTREAMS.md](../../UPSTREAMS.md).
 **(c) 2026 Lauren Tan, MIT — [LICENSE-pstack](../../LICENSE-pstack)**
 
 `architect`, `arena`, `babysit`, `benchmark-checklist`, `blast-radius`,
-`correct`, `create-verification-skill`, `explain` (upstream `teach`),
-`figure-it-out`, `how`, `interrogate`,
-`maintain-verification-skill`, `no-comments`, `setup-ph-build` (upstream
+`correct`, `create-formal-verification-skill`, `create-verification-skill`,
+`explain` (upstream `teach`), `figure-it-out`, `how`, `interrogate`,
+`maintain-formal-verification-skill`, `maintain-verification-skill`, `no-comments`, `setup-ph-build` (upstream
 `setup-pstack`), `show-me-your-work`, `swarm`, `typescript-best-practices`,
 `why`, all 24 `principles/principle-*`, `agents/comment-sicko.md`, every file
 under `skills/dispatch/playbooks/` except `implement-a-ticket.md`,
@@ -72,6 +72,7 @@ under `plugins/pstack/`, shortened to `…/` below.
 | `skills/benchmark-checklist/` | `…/skills/benchmark-checklist/` | tracked |
 | `skills/blast-radius/` | `…/skills/blast-radius/` | tracked |
 | `skills/correct/` | `…/skills/correct/` | tracked |
+| `skills/create-formal-verification-skill/` | `…/skills/create-formal-verification-skill/` | tracked |
 | `skills/create-verification-skill/` | `…/skills/create-verification-skill/` | tracked |
 | `skills/deslop/` | `…/skills/deslop/` | tracked |
 | `skills/explain/` | `…/skills/teach/` | tracked |
@@ -81,6 +82,7 @@ under `plugins/pstack/`, shortened to `…/` below.
 | `skills/get-pr-comments/` | `…/skills/get-pr-comments/` | tracked |
 | `skills/how/` | `…/skills/how/` | tracked |
 | `skills/interrogate/` | `…/skills/interrogate/` | tracked |
+| `skills/maintain-formal-verification-skill/` | `…/skills/maintain-formal-verification-skill/` | tracked |
 | `skills/maintain-verification-skill/` | `…/skills/maintain-verification-skill/` | tracked |
 | `skills/make-pr-easy-to-review/` | `…/skills/make-pr-easy-to-review/` | tracked |
 | `skills/no-comments/` | `…/skills/no-comments/` | tracked |
@@ -167,6 +169,13 @@ hundreds of subagents"), `autopilot-full`, `autopilot-stack`, and
 `multi-phase-plan` (13 swarm lanes per PR head, and it duplicates
 `ph-plan:scout`). Upstream's `tdd` merged into this fork's `tdd`. Codex
 platform-mapping pointers and the `.codex-plugin` build are not carried.
+
+**Not carried: `statechart`.** `create-formal-verification-skill` told the
+generated skill to read TLA+ results with upstream's `statechart` skill, which
+this fork does not carry. That paragraph is replaced by one instruction: read
+TLC's counterexample trace, which is already the shortest path, and describe it
+as steps in the code's words, noting that a run reports only the first rule it
+finds broken.
 
 **Invocation.** Every upstream skill was model-invocable, which is why the
 machinery fired unprompted. `architect`, `arena`, `interrogate`, `swarm`,

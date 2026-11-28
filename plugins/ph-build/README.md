@@ -1,7 +1,7 @@
 # ph-build
 
 **Unattended implementation** — building what was decided, at a cost that tracks
-what is still unknown. 36 skills, 24 principles, 19 playbooks, 3 agents.
+what is still unknown. 38 skills, 24 principles, 19 playbooks, 3 agents.
 
 Its counterpart, [`ph-plan`](../ph-plan/), is the hat you wear when deciding
 *what* gets built. **Requires [`ph-lib`](../ph-lib/).**
@@ -106,6 +106,12 @@ The seven expensive skills are **user-invoked only** — `architect`, `arena`,
 kept; auto-invocation removed, because every upstream skill being
 model-invocable is why the machinery fired unprompted.
 
+`create-formal-verification-skill` and `maintain-formal-verification-skill` stay
+model-invocable, as upstream has them. Neither fans out, so an unattended run can
+reach for them when concurrency, retries, or a state machine come up, or when
+verified code changed. The first leaves a project-local Formal verification
+skill, named for the area it guards and never `verify`.
+
 `correct` is user-invoked too. It runs when the operator says agents keep
 repeating a mistake, and it rewrites the repo's guardrails to stop it.
 
@@ -155,7 +161,7 @@ ph-build/
     foreman/
       references/               — DRIVERS.md, the driver contract
       scripts/                  — Kiro Crew driver
-    <34 skills>
+    <36 skills>
     principles/                 — 24 leaf skills
 ```
 

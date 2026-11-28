@@ -225,6 +225,17 @@ class LintUpstreams(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("owed needs a ticket", out)
 
+    def test_candidate_reason_must_be_a_string(self) -> None:
+        candidate = self.upstream["log"][0]["candidates"][0]
+        candidate["reason"] = ["needs a toolchain"]
+        self.write_record()
+        code, out = self.run_lint()
+        self.assertEqual(code, 1)
+        self.assertIn("reason must be a string", out)
+        candidate["reason"] = "needs a toolchain"
+        self.write_record()
+        self.assertEqual(self.run_lint()[0], 0)
+
     def test_apply_regenerates_a_stale_block_and_is_idempotent(self) -> None:
         stale = UPSTREAMS.replace("v1.1.0", "v1.0.9").replace("2026-10-01", "2026-09-30")
         self.write("UPSTREAMS.md", stale)

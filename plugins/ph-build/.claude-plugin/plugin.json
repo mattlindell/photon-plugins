@@ -1,7 +1,7 @@
 {
   "name": "ph-build",
-  "version": "2.3.8",
-  "description": "Unattended implementation: build what was decided, at a cost that tracks what is still unknown. Thirty-six skills, twenty-four principles, nineteen playbooks and three agents, forked from pstack. Reads the rigor signal a spec carries, gates expensive multi-agent work behind one-way doors, and caps every fan-out. Requires ph-lib.",
+  "version": "2.4.0",
+  "description": "Unattended implementation: build what was decided, at a cost that tracks what is still unknown. Thirty-eight skills, twenty-four principles, nineteen playbooks and three agents, forked from pstack. Reads the rigor signal a spec carries, gates expensive multi-agent work behind one-way doors, and caps every fan-out. Requires ph-lib.",
   "author": {
     "name": "Matt Lindell",
     "email": "misterphoton@gmail.com"
@@ -27,6 +27,7 @@
     "./skills/code-review",
     "./skills/commit",
     "./skills/correct",
+    "./skills/create-formal-verification-skill",
     "./skills/create-verification-skill",
     "./skills/deslop",
     "./skills/diagnosing-bugs",
@@ -40,6 +41,7 @@
     "./skills/git-guardrails-claude-code",
     "./skills/how",
     "./skills/interrogate",
+    "./skills/maintain-formal-verification-skill",
     "./skills/maintain-verification-skill",
     "./skills/make-pr-easy-to-review",
     "./skills/no-comments",

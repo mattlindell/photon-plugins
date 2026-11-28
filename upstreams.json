@@ -232,6 +232,81 @@
               "decision": "declined"
             }
           ]
+        },
+        {
+          "date": "2026-11-28",
+          "from": "9246a685b290543a61c676e9c10e28672ff51694",
+          "to": "9246a685b290543a61c676e9c10e28672ff51694",
+          "pr": "https://github.com/mattlindell/photon-plugins/pull/54",
+          "note": "out-of-cycle candidate review, PV-189",
+          "outcomes": {
+            "plugins/ph-build/agents/comment-sicko.md": "no-change",
+            "plugins/ph-build/skills/architect/": "no-change",
+            "plugins/ph-build/skills/arena/": "no-change",
+            "plugins/ph-build/skills/babysit/": "no-change",
+            "plugins/ph-build/skills/benchmark-checklist/": "no-change",
+            "plugins/ph-build/skills/blast-radius/": "no-change",
+            "plugins/ph-build/skills/correct/": "no-change",
+            "plugins/ph-build/skills/create-formal-verification-skill/": "ported",
+            "plugins/ph-build/skills/create-verification-skill/": "no-change",
+            "plugins/ph-build/skills/deslop/": "no-change",
+            "plugins/ph-build/skills/dispatch/playbooks/": "no-change",
+            "plugins/ph-build/skills/dispatch/references/": "no-change",
+            "plugins/ph-build/skills/dispatch/scripts/": "no-change",
+            "plugins/ph-build/skills/explain/": "no-change",
+            "plugins/ph-build/skills/figure-it-out/": "no-change",
+            "plugins/ph-build/skills/fix-ci/": "no-change",
+            "plugins/ph-build/skills/fix-merge-conflicts/": "no-change",
+            "plugins/ph-build/skills/get-pr-comments/": "no-change",
+            "plugins/ph-build/skills/how/": "no-change",
+            "plugins/ph-build/skills/interrogate/": "no-change",
+            "plugins/ph-build/skills/maintain-formal-verification-skill/": "ported",
+            "plugins/ph-build/skills/maintain-verification-skill/": "no-change",
+            "plugins/ph-build/skills/make-pr-easy-to-review/": "no-change",
+            "plugins/ph-build/skills/no-comments/": "no-change",
+            "plugins/ph-build/skills/principles/principle-*/": "no-change",
+            "plugins/ph-build/skills/show-me-your-work/": "no-change",
+            "plugins/ph-build/skills/swarm/": "no-change",
+            "plugins/ph-build/skills/thermo-nuclear-code-quality-review/": "no-change",
+            "plugins/ph-build/skills/thermo-nuclear-review/": "no-change",
+            "plugins/ph-build/skills/typescript-best-practices/": "no-change",
+            "plugins/ph-build/skills/why/": "no-change",
+            "plugins/ph-lib/skills/operator-tools/automate-me/": "no-change",
+            "plugins/ph-lib/skills/operator-tools/bro/": "no-change",
+            "plugins/ph-lib/skills/operator-tools/recall/": "no-change",
+            "plugins/ph-lib/skills/operator-tools/reflect/": "no-change",
+            "plugins/ph-lib/skills/operator-tools/sitrep/": "ported",
+            "plugins/ph-lib/skills/operator-tools/what-did-i-get-done/": "no-change",
+            "plugins/ph-lib/skills/primitives/technical-writing/": "no-change",
+            "plugins/ph-lib/skills/primitives/unslop/": "no-change"
+          },
+          "candidates": [
+            {
+              "name": "ketchup",
+              "decision": "adopted",
+              "reason": "Adopted as ph-lib:sitrep. Long and unattended sessions leave the maintainer with no plain summary of what changed and what waits on them. Visuals go to a Scratch HTML page because a terminal cannot render them."
+            },
+            {
+              "name": "create-formal-verification-skill",
+              "decision": "adopted",
+              "reason": "Concurrency, retries, and state machines such as the Foreman Claim protocol cannot be covered by example-based tests, and the repo had no way to codify a model check the next agent can rerun."
+            },
+            {
+              "name": "maintain-formal-verification-skill",
+              "decision": "adopted",
+              "reason": "The upkeep loop for create-formal-verification-skill; without it a stale model keeps passing and looks like a proof."
+            },
+            {
+              "name": "ketchup-video",
+              "decision": "declined",
+              "reason": "Needs an unspecified slides-to-mp4 rendering toolchain, and none of the maintainer's surfaces play inline video. A front-end change-review visuals skill is the better home for the idea and has its own ticket."
+            },
+            {
+              "name": "statechart",
+              "decision": "declined",
+              "reason": "Brings about 5k lines of TypeScript, Java and TLC installed through mise, a separate CI job, and a node --test suite that clashes with bun test plugins/. The formal pair works without it because TLC's breadth-first counterexample is already the shortest path. Reconsider after the Claim-protocol proof shows whether a rendered chart earns its weight."
+            }
+          ]
         }
       ]
     },

@@ -401,3 +401,30 @@ agent picking up any other, instead of each inventing a method.
 standard test-first default," not "testing is optional." Skipping tests remains a
 separate in-the-moment judgment about an expensive test path, unrelated to this
 Dimension.
+
+## Verification skill
+
+A project-local skill, written by `ph-build:create-verification-skill`, that
+drives the consumer's app the way a user does and captures evidence. It proves
+the cases someone drove. Always named `verify`. Distinct from the `verification`
+Dimension, which is a planning state, and from a Formal verification skill.
+
+## Formal verification skill
+
+A project-local skill, written by `create-formal-verification-skill`, that checks
+one stated property of named code across every case in a stated scope (every
+step order in a model, every input up to a bound) with a model checker, prover,
+or code-level verifier. It records the code it covers and the commit at which
+that coverage was last confirmed. It is named for the area it guards, never
+`verify`, so it cannot collide with a Verification skill.
+
+## Scratch and Record
+
+Where a skill's generated artifact lives. **Scratch** is the default: under
+`.audit/` in the working repo, kept out of git by an `.audit/.gitignore`
+containing `*` that the first write creates. The name is historical; `.audit/`
+holds any generated artifact, not only audit trails. A **Record** is a scratch
+artifact promoted, by copy, into a purpose-named folder under `docs/` and
+committed, because a reviewer needs it to trust a result or it proves something
+worth keeping. Never `git add -f` a scratch file. First used by
+`show-me-your-work` (`docs/decision-trails/`), then by `sitrep`.

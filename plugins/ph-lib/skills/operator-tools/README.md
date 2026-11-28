@@ -4,7 +4,7 @@
 or on the agent system, never on a work product. Nothing else references it, so
 none of these is a dependency of anything.
 
-All nine are user-invoked (`disable-model-invocation: true`) — type
+All ten are user-invoked (`disable-model-invocation: true`) — type
 `/ph-lib:<name>`.
 
 - `automate-me`
@@ -13,6 +13,7 @@ All nine are user-invoked (`disable-model-invocation: true`) — type
 - `handoff`
 - `recall`
 - `reflect`
+- `sitrep`
 - `teach`
 - `wait-what`
 - `what-did-i-get-done`

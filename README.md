@@ -48,8 +48,8 @@ installing them, reading a spec, and planning its own work.
 | Plugin | What it's for |
 | --- | --- |
 | [ph-plan](plugins/ph-plan/) | Interactive planning: intake, grilling, domain modeling, scouting, triage, specs and tickets. 13 skills, 6 principles. Requires `ph-lib`. |
-| [ph-build](plugins/ph-build/) | Unattended implementation: a dispatch router, 19 playbooks, TDD, code review, PR babysitting, and `foreman`. 36 skills, 24 principles, 3 agents. Requires `ph-lib`. |
-| [ph-lib](plugins/ph-lib/) | Shared library `ph-plan` and `ph-build` require: deep-module design, technical writing, `unslop`, writing for agents, plus 9 operator tools. 13 skills. |
+| [ph-build](plugins/ph-build/) | Unattended implementation: a dispatch router, 19 playbooks, TDD, code review, PR babysitting, and `foreman`. 38 skills, 24 principles, 3 agents. Requires `ph-lib`. |
+| [ph-lib](plugins/ph-lib/) | Shared library `ph-plan` and `ph-build` require: deep-module design, technical writing, `unslop`, writing for agents, plus 10 operator tools. 14 skills. |
 | [ph-lead](plugins/ph-lead/) | Engineering leadership: 1:1s, hard conversations, delegation, managing up, OKRs, org design. 24 skills with a router. |
 | [ph-pm](plugins/ph-pm/) | Jira, Confluence, scrum analytics, portfolio risk, meeting-transcript analysis. 8 skills; bundles the Atlassian MCP. |
 | [ph-php](plugins/ph-php/) | WordPress, Laravel, Sage/Roots, WooCommerce, CodeIgniter 3. 16 skills, 4 scaffold commands. |
@@ -93,7 +93,7 @@ claude --plugin-dir /path/to/photon-plugins/plugins/ph-build
 
 - The structure of `ph-php` was inspired by the [wshobson/agents](https://github.com/wshobson/agents) marketplace. The other plugins follow a different design.
 - Eleven `ph-plan` skills, six `ph-build` skills, and six `ph-lib` skills are adapted from [Matt Pocock's skills](https://github.com/mattpocock/skills). See [plugins/ph-plan/NOTICE.md](plugins/ph-plan/NOTICE.md) and [LICENSE-pocock-skills](LICENSE-pocock-skills).
-- Most of `ph-build` and seven `ph-lib` skills are forked from [pstack-claude](https://github.com/michael-denyer/pstack-claude), Michael Denyer's port of Lauren Tan's (poteto) Cursor `pstack` and Cursor's `cursor-team-kit`. See [plugins/ph-build/NOTICE.md](plugins/ph-build/NOTICE.md), [plugins/ph-lib/NOTICE.md](plugins/ph-lib/NOTICE.md), [LICENSE-pstack](LICENSE-pstack), and [LICENSE-cursor-team-kit](LICENSE-cursor-team-kit).
+- Most of `ph-build` and eight `ph-lib` skills are forked from [pstack-claude](https://github.com/michael-denyer/pstack-claude), Michael Denyer's port of Lauren Tan's (poteto) Cursor `pstack` and Cursor's `cursor-team-kit`. See [plugins/ph-build/NOTICE.md](plugins/ph-build/NOTICE.md), [plugins/ph-lib/NOTICE.md](plugins/ph-lib/NOTICE.md), [LICENSE-pstack](LICENSE-pstack), and [LICENSE-cursor-team-kit](LICENSE-cursor-team-kit).
 - The `ph-lead` skills are adapted from [RefoundAI/lenny-skills](https://github.com/RefoundAI/lenny-skills) (MIT), distilled from Lenny's Podcast. They have since been mostly rewritten.
 
 ## License

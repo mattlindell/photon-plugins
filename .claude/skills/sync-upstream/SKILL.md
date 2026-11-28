@@ -103,7 +103,8 @@ Append one entry to this upstream's `log` in `upstreams.json`:
   and check it once the PR exists.
 - `outcomes`: every path that was Tracked when the review started, keyed exactly
   as its NOTICE row, including any you just demoted.
-- `candidates`: every decided group, by name, with `ticket` on an `owed` one.
+- `candidates`: every decided group, by name, with `ticket` on an `owed` one and
+  an optional `reason` saying why it was decided that way.
 
 Replace `pin` with the report's new Pin and set `reviewed` to today. Then run
 `python scripts/lint-upstreams.py --apply` to regenerate the `UPSTREAMS.md` table

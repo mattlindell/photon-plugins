@@ -1,0 +1,5 @@
+interface:
+  display_name: "Sitrep"
+  short_description: "Catch up on what changed and what waits on you"
+policy:
+  allow_implicit_invocation: false
