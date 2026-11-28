@@ -74,8 +74,8 @@ migration, a public API, anything that deletes or permanently rewrites data,
 or an auth, billing, or security boundary. If the block settles the door,
 `ph-build` builds it and a reviewer that didn't write the change must pass it.
 If the block leaves it open, `ph-build` stops, hands you a decision ticket, and
-names the skill that fits. These skills run several agents at once, so only you
-can start them:
+names the skill that fits for you to run. `interrogate`, `swarm`, and `arena` run
+several agents at once, so only you can start them:
 
 | Skill | Use it for |
 | --- | --- |

@@ -68,8 +68,8 @@ A bare reference then runs the **Implement a ticket** entry adapter below.
 
 ### The bounded orientation pass
 
-When nothing is settled, you get **one** pass to orient: a single `how` run, no
-panels, no `/arena`, no `/architect`. Write what you inferred as a provisional
+When nothing is settled, you get **one** pass to orient: a single trace of the
+code the work touches, no panels, no `/arena`. Write what you inferred as a provisional
 `settled:` block, say that you inferred rather than read it, and proceed.
 
 You do not get a second pass. If one bounded pass is not enough, that is a
@@ -77,9 +77,10 @@ signal the work needed planning, not more agents.
 
 ## 2. The gate: halt on one-way doors, not on uncertainty
 
-The expensive machinery — `/architect`, `/arena`, `/interrogate`, `/swarm` — is
-human-only. Nothing in this harness fires it. It exists for one reason: the work
-touches a **one-way door**, a decision whose cost to undo is real.
+The expensive machinery — `/arena`, `/interrogate`, `/swarm` — is human-only,
+because each fans out across several agents or models. Nothing in this harness
+fires it. It exists for one reason: the work touches a **one-way door**, a
+decision whose cost to undo is real.
 
 One-way doors:
 
@@ -113,7 +114,7 @@ work priced as though nothing were known.
 
 Conditional on the gate above. None of these is unconditional.
 
-- **Nontrivial change or "are we sure?"** → the **how** skill, unless `shape` is settled.
+- **Nontrivial change or "are we sure?"** → trace the affected code, unless `shape` is settled.
 - **Code crossing a function boundary** → name the data shape per **principle-model-the-domain** and build. Use `ph-lib:codebase-design` when the shape is not obvious.
 - **A one-way door the `settled:` block leaves open** → stop and hand back per the gate.
 - **Any code** → name the data shape first (**principle-model-the-domain**).

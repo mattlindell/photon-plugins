@@ -256,8 +256,8 @@ The settled block decides what `dispatch` does next:
 | Settled block | What `ph-build` does |
 | --- | --- |
 | All four settled | Builds it at the `scoped` [tier](../../CONTEXT.md#tier). It runs no exploration phase and no panels of agents. |
-| Some settled | Skips the phases that own the settled dimensions and works only on the open ones. If `shape` is open on a nontrivial change, it runs `ph-build:how`, which reads the code and explains how it works, before it designs. If `verification` is open, it writes tests first. |
-| None settled, or no block | Runs one orientation pass with `ph-build:how`. It then writes its own provisional settled block and says that it inferred the block instead of reading it. It doesn't get a second pass. |
+| Some settled | Skips the phases that own the settled dimensions and works only on the open ones. If `shape` is open on a nontrivial change, it traces the code the change touches before it designs. If `verification` is open, it writes tests first. |
+| None settled, or no block | Runs one orientation pass that traces the code the work touches. It then writes its own provisional settled block and says that it inferred the block instead of reading it. It doesn't get a second pass. |
 | No spec at all | Routes the work to `/ph-plan:intake`, because nobody planned it. If nobody is there to plan it and the work is easy to undo, it takes the orientation pass and continues. |
 
 The Checkout redesign spec has all four dimensions settled, so `ph-build` builds
@@ -300,7 +300,7 @@ At a one-way door, `ph-build` reads the settled block:
   exploration of test coverage or race conditions. It hands the ticket back to
   you and names the skill that fits.
 
-The skills it names are ones that only you can start:
+It names one of these skills for you to run:
 
 | Skill | Use it for |
 | --- | --- |
@@ -309,8 +309,9 @@ The skills it names are ones that only you can start:
 | `/ph-build:swarm` | Coverage matrices, race conditions, or exploring a large space in parts |
 | `/ph-build:arena` | Comparing competing designs or implementations |
 
-These skills run several agents at once and cost the most. `ph-build` never
-starts them by itself.
+`interrogate`, `swarm`, and `arena` run several agents at once and cost the
+most, so `ph-build` never starts them by itself. `architect` runs in one thread,
+and an agent may use it on its own when the shape is open but the door isn't.
 
 ## When you think a settled decision is wrong
 
