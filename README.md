@@ -48,7 +48,7 @@ installing them, reading a spec, and planning its own work.
 | Plugin | What it's for |
 | --- | --- |
 | [ph-plan](plugins/ph-plan/) | Interactive planning: intake, grilling, domain modeling, scouting, triage, specs and tickets. 13 skills, 6 principles. Requires `ph-lib`. |
-| [ph-build](plugins/ph-build/) | Unattended implementation: a dispatch router, 19 playbooks, TDD, code review, PR babysitting, and `foreman`. 36 skills, 24 principles, 3 agents. Requires `ph-lib`. |
+| [ph-build](plugins/ph-build/) | Unattended implementation: a dispatch router, 19 playbooks, TDD, code review, PR babysitting, and `foreman`. 37 skills, 24 principles, 3 agents. Requires `ph-lib`. |
 | [ph-lib](plugins/ph-lib/) | Shared library `ph-plan` and `ph-build` require: deep-module design, technical writing, `unslop`, writing for agents, plus 10 operator tools. 14 skills. |
 | [ph-lead](plugins/ph-lead/) | Engineering leadership: 1:1s, hard conversations, delegation, managing up, OKRs, org design. 24 skills with a router. |
 | [ph-pm](plugins/ph-pm/) | Jira, Confluence, scrum analytics, portfolio risk, meeting-transcript analysis. 8 skills; bundles the Atlassian MCP. |
