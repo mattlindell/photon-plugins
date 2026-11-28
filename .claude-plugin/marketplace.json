@@ -25,7 +25,7 @@
     {
       "name": "ph-build",
       "source": "./plugins/ph-build",
-      "description": "Unattended implementation: build what was decided, at a cost that tracks what is still unknown. Thirty-seven skills, twenty-four principles, nineteen playbooks and three agents, forked from pstack. Reads the rigor signal a spec carries, gates expensive multi-agent work behind one-way doors, and caps every fan-out. Requires ph-lib.",
+      "description": "Unattended implementation: build what was decided, at a cost that tracks what is still unknown. Thirty-eight skills, twenty-four principles, nineteen playbooks and three agents, forked from pstack. Reads the rigor signal a spec carries, gates expensive multi-agent work behind one-way doors, and caps every fan-out. Requires ph-lib.",
       "version": "2.4.0",
       "author": {
         "name": "Matt Lindell",

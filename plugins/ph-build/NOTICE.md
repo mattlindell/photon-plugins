@@ -25,7 +25,7 @@ current Pin is in [UPSTREAMS.md](../../UPSTREAMS.md).
 `architect`, `arena`, `babysit`, `benchmark-checklist`, `blast-radius`,
 `correct`, `create-formal-verification-skill`, `create-verification-skill`,
 `explain` (upstream `teach`), `figure-it-out`, `how`, `interrogate`,
-`maintain-verification-skill`, `no-comments`, `setup-ph-build` (upstream
+`maintain-formal-verification-skill`, `maintain-verification-skill`, `no-comments`, `setup-ph-build` (upstream
 `setup-pstack`), `show-me-your-work`, `swarm`, `typescript-best-practices`,
 `why`, all 24 `principles/principle-*`, `agents/comment-sicko.md`, every file
 under `skills/dispatch/playbooks/` except `implement-a-ticket.md`,
@@ -82,6 +82,7 @@ under `plugins/pstack/`, shortened to `…/` below.
 | `skills/get-pr-comments/` | `…/skills/get-pr-comments/` | tracked |
 | `skills/how/` | `…/skills/how/` | tracked |
 | `skills/interrogate/` | `…/skills/interrogate/` | tracked |
+| `skills/maintain-formal-verification-skill/` | `…/skills/maintain-formal-verification-skill/` | tracked |
 | `skills/maintain-verification-skill/` | `…/skills/maintain-verification-skill/` | tracked |
 | `skills/make-pr-easy-to-review/` | `…/skills/make-pr-easy-to-review/` | tracked |
 | `skills/no-comments/` | `…/skills/no-comments/` | tracked |
