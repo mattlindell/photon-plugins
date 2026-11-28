@@ -129,10 +129,11 @@ bun test --timeout 30000 plugins/   # every suite; CI runs the same command
 
 `watch-pr`'s suites need `node_modules` in `plugins/ph-build/skills/dispatch/scripts/`.
 Without it, `cli.test.ts` and `cli.port.test.ts` fail to load with
-`Cannot find package 'commander'`. On the maintainer's machine, Kepler copies the
-folder from the primary worktree whenever it creates a worktree. Anywhere else, or
-when your branch changes that folder's `bun.lock`, run `bun install --frozen-lockfile`
-there, as CI does.
+`Cannot find package 'commander'`. On the maintainer's machine, Kepler runs
+`scripts/kepler/setup-worktree.ps1` whenever it creates a worktree. The script copies
+`node_modules` and `docs/agents/*.local.*` from the source checkout, and runs
+`bun install` when the lockfiles differ. Anywhere else, run
+`bun install --frozen-lockfile` in that folder, as CI does.
 
 **Known Windows failures — expected, do not report them.** CI runs on Linux,
 where every suite passes. On Windows, about 32 tests fail in these four files and
