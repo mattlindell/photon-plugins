@@ -71,7 +71,7 @@ holding tiers, per-skill caps, and per-playbook budgets, so "what will this cost
 me" is one read rather than nine.
 
 Rerun `/ph-build:setup-ph-build` after an upgrade that changes a cap. A policy
-written before 2.4.0 still caps `how` on `scan` and lists `why` and `architect`
+written before 2.5.0 still caps `how` on `scan` and lists `why` and `architect`
 fan-out that no longer exists.
 
 All four dimensions settled means `scoped`. Deep reasoning is wasted on work

@@ -74,8 +74,7 @@ migration, a public API, anything that deletes or permanently rewrites data,
 or an auth, billing, or security boundary. If the block settles the door,
 `ph-build` builds it and a reviewer that didn't write the change must pass it.
 If the block leaves it open, `ph-build` stops, hands you a decision ticket, and
-names the skill that fits for you to run. `interrogate`, `swarm`, and `arena` run
-several agents at once, so only you can start them:
+names the skill that fits for you to run:
 
 | Skill | Use it for |
 | --- | --- |
@@ -83,6 +82,10 @@ several agents at once, so only you can start them:
 | `/ph-build:interrogate` | An adversarial review of a design or diff by several models |
 | `/ph-build:swarm` | Coverage matrices, race conditions, or exploring a large space in parts |
 | `/ph-build:arena` | Comparing competing designs or implementations |
+
+`interrogate`, `swarm`, and `arena` run several agents at once, so only you can
+start them. `architect` runs in one thread, so an agent may also use it on its
+own when the shape is open but the door isn't.
 
 If you think a settled decision is wrong, stop the part it touches. Comment
 with your evidence and tag the person who settled it. Don't edit the block

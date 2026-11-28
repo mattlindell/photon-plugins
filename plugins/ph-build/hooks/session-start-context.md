@@ -19,8 +19,9 @@ Re-opening a settled question is the most expensive mistake available here.
 
 **The expensive machinery is human-only.** `/arena`, `/interrogate`, and
 `/swarm` exist for one reason: a one-way door — a schema change, public API
-surface, data deletion, auth, or billing — that the spec has not settled. Stop there and hand back with a decision ticket; `dispatch` has the
-steps. Vague but reversible work just gets built.
+surface, data deletion, auth, or billing — that the spec has not settled. Stop
+there and hand back with a decision ticket; `dispatch` has the steps. Vague but
+reversible work just gets built.
 
 Direct entry when the intent is already specific: `ph-build:how` (how a
 subsystem works), `ph-build:why` (why it is that way), `ph-build:tdd` (a
