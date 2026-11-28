@@ -14,7 +14,7 @@ Before the fan-out in steps 2-3, check the [focused-fix exception](#focused-fix-
    This is the canonical **sequence-verifiable-units** principle skill, the failing test first and the fix on top.
 6. Run **Opening a PR**.
 
-Investigation traces the code inline and reads the record through `why`. Neither spawns a fan-out.
+An investigation delegate traces the code and reads the record through `why`. Neither spawns agents of its own.
 
 For any bug fix, stop at step 3 per `dispatch`'s gate before implementing changes to interfaces, ownership, schema, migration behavior, concurrency or transaction guarantees, or deployment or routing contracts, even within one function, unless the spec settled the decision. Before marking the fix merge-ready, require an independent correctness reviewer for changes to code that enforces a security or data-integrity invariant, including an atomic eligibility guard, even when the fix preserves that invariant. Follow the closed-review-gate rule in `dispatch`'s Subagents section if a reviewer cannot run.
 

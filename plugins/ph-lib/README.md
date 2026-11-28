@@ -54,9 +54,9 @@ Claude Code has no plugin dependency mechanism — `plugin.json` has no
 `dependencies` field — so the requirement is enforced at runtime by `ph-build`'s
 `SessionStart` hook, which degrades loudly when `ph-lib` is missing.
 
-No skill here reaches into a hat plugin. `recall` runs its own sweep of the
-shared record, one investigator per source. The library never depends on a
-consumer.
+The library never depends on a consumer. `recall` runs its own sweep of the
+shared record, one investigator per source. `reflect` points at `ph-build`'s
+`principle-encode-lessons-in-structure` as further reading and works without it.
 
 ## Structure
 

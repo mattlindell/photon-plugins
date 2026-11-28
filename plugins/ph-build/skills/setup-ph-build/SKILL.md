@@ -128,11 +128,11 @@ diff review to `judgment`.
 
 ## Why the budgets exist
 
-Per-skill caps do not bound nesting. One feature run can spend a `how`
-explainer, a build delegate, a `judgment` reviewer, and `interrogate`'s three
-adversaries. Each stays under its own cap while the run costs their sum. The
-playbook budget is the ceiling on the whole composition, and it is the only
-number that answers what a unit of work actually costs.
+Per-skill caps do not bound nesting. One bug-fix run can spend an
+investigation delegate, a build delegate, a `judgment` reviewer, and a `how`
+explainer that a delegate calls. Each stays under its own cap while the run
+costs their sum. The playbook budget is the ceiling on the whole composition,
+and it is the only number that answers what a unit of work actually costs.
 
 Neither replaces the one-way-door gate in `dispatch`. Caps bound the worst case;
 the gate makes the common case cheap. Both are needed — the failure this plugin

@@ -25,7 +25,7 @@ Keep a finding only if it will still hold in six months, would change what a fut
 
 ## 3. Structural enforcement check
 
-Move anything a lint rule, script, metadata flag, or runtime check could enforce from Accepted to Backlog. See the **encode-lessons-in-structure** principle skill.
+Move anything a lint rule, script, metadata flag, or runtime check could enforce from Accepted to Backlog. See `ph-build`'s **principle-encode-lessons-in-structure** skill, if installed.
 
 ## 4. Approve
 

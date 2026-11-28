@@ -4,8 +4,9 @@
 or on the agent system, never on a work product. Nothing else references it, so
 none of these is a dependency of anything.
 
-All ten are user-invoked (`disable-model-invocation: true`) — type
-`/ph-lib:<name>`.
+All ten but `reflect` are user-invoked (`disable-model-invocation: true`) —
+type `/ph-lib:<name>`. `reflect` spawns no agents, so it is model-invocable too
+([ADR-0008](../../../../docs/adr/0008-human-only-reach-gates-fan-out.md)).
 
 - `automate-me`
 - `bro`

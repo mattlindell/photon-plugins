@@ -70,6 +70,10 @@ and lives in the fan-out policy `/ph-build:setup-ph-build` writes — one file
 holding tiers, per-skill caps, and per-playbook budgets, so "what will this cost
 me" is one read rather than nine.
 
+Rerun `/ph-build:setup-ph-build` after an upgrade that changes a cap. A policy
+written before 2.4.0 still caps `how` on `scan` and lists `why` and `architect`
+fan-out that no longer exists.
+
 All four dimensions settled means `scoped`. Deep reasoning is wasted on work
 whose thinking is done.
 
@@ -83,9 +87,9 @@ whose thinking is done.
 
 `why` and `architect` spawn no agents, so they have no cap.
 
-Per-skill caps do not bound nesting — one feature run can spend a `how`
-explainer, a build delegate, a reviewer, and `interrogate`'s adversaries. That is
-what the **playbook budgets** are for.
+Per-skill caps do not bound nesting — one bug-fix run can spend an investigation
+delegate, a build delegate, a reviewer, and a `how` explainer that a delegate
+calls. That is what the **playbook budgets** are for.
 
 ## Entry points
 
