@@ -61,10 +61,12 @@ Present the proposed mapping with `AskUserQuestion` and let the user correct it.
 The ladder is strictly ordered: `scan` < `scoped` < `judgment` < `divergent` <
 `panel`. No ties.
 
-`panel` is not one model. Cross-family diversity is the entire mechanism — three
-reviewers on one model is three correlated opinions. Where the harness offers
-fewer than three families, say so in the file so skills can report the
-limitation rather than pretending to a diversity they do not have.
+`panel` is not one model. `interrogate` keeps a finding only when a run proves
+it, and that filters what its adversaries report. Cross-family diversity widens
+what they find in the first place: three adversaries on one model share blind
+spots and miss the same failures. Where the harness offers fewer than three
+families, say so in the file so skills can report the limitation rather than
+pretending to a diversity they do not have.
 
 Two aliases are always valid in any slot: `inherit-parent` and `auto` both mean
 "run on the parent session's model" (omit `model` on the `Agent` call).
@@ -96,12 +98,10 @@ panel: <model>, <model>, <model>
 
 ## Skill caps
 
-architect: divergent, 3 runners
 arena: divergent, 3 candidates + 1 judge
 interrogate: panel, 3 reviewers
 swarm: scoped, 6 workers
-how: scan, 3 explorers + 1 explainer
-why: scan, 4 investigators + 1 synthesizer
+how: judgment, 1 explainer
 maintain-verification-skill: scan, 5 readers
 show-me-your-work: scan, 1 reviewer (conditional)
 
@@ -128,9 +128,10 @@ diff review to `judgment`.
 
 ## Why the budgets exist
 
-Per-skill caps do not bound nesting. `architect` internally runs `how`, `why`,
-and `arena`; cap each of those at three and `architect` still costs around nine.
-The playbook budget is the ceiling on the whole composition, and it is the only
+Per-skill caps do not bound nesting. One feature run can spend a `how`
+explainer, a build delegate, a `judgment` reviewer, and `interrogate`'s three
+adversaries. Each stays under its own cap while the run costs their sum. The
+playbook budget is the ceiling on the whole composition, and it is the only
 number that answers what a unit of work actually costs.
 
 Neither replaces the one-way-door gate in `dispatch`. Caps bound the worst case;
