@@ -58,6 +58,9 @@ jobs:
       - name: Work item lifecycle tables match the contract
         run: python scripts/lint-lifecycle.py
 
+      - name: Triage role tables match their contracts
+        run: python scripts/lint-roles.py
+
   scripts:
     name: Vendored script tests
     runs-on: ubuntu-latest

@@ -18,7 +18,7 @@ from collections.abc import Sequence
 from pathlib import Path
 from typing import NamedTuple
 
-from _markdown import unfenced_lines
+from _markdown import first_table, section
 
 HEADING = "## Work item lifecycle"
 COLUMNS = ("Event", "Actor", "Action")
@@ -42,51 +42,16 @@ class Problem(NamedTuple):
     message: str
 
 
-def cells(line: str) -> list[str]:
-    return [c.strip().strip("`").strip() for c in line.strip().strip("|").split("|")]
-
-
-def section(text: str) -> list[tuple[int, str]] | None:
-    """Unfenced lines under the lifecycle heading, up to the next H2 or higher."""
-    lines = unfenced_lines(text)
-    for i, (_, line) in enumerate(lines):
-        if line.rstrip() == HEADING:
-            body = lines[i + 1 :]
-            end = next(
-                (j for j, (_, ln) in enumerate(body) if ln.startswith(("# ", "## "))),
-                len(body),
-            )
-            return body[:end]
-    return None
-
-
-def table(body: list[tuple[int, str]]) -> tuple[int, list[str], list[Row]] | None:
-    """The first pipe table in the section: header line, header cells, data rows."""
-    start = next((i for i, (_, ln) in enumerate(body) if ln.lstrip().startswith("|")), None)
-    if start is None:
-        return None
-    block: list[tuple[int, str]] = []
-    for lineno, line in body[start:]:
-        if not line.lstrip().startswith("|"):
-            break
-        block.append((lineno, line))
-    header_line, header = block[0]
-    rows = [
-        Row(lineno, *[*cells(line), "", "", ""][:3])
-        for lineno, line in block[2:]  # skip the header and its separator
-    ]
-    return header_line, cells(header), rows
-
-
 def check_text(where: str, text: str) -> list[Problem]:
-    body = section(text)
+    body = section(text, HEADING)
     if body is None:
         return [Problem(where, "missing-section", f"no `{HEADING}` section")]
 
-    found = table(body)
+    found = first_table(body)
     if found is None:
         return [Problem(where, "missing-table", f"`{HEADING}` has no table")]
-    header_line, header, rows = found
+    header_line, header, raw = found
+    rows = [Row(lineno, *[*row, "", "", ""][:3]) for lineno, row in raw]
 
     if tuple(header) != COLUMNS:
         return [
