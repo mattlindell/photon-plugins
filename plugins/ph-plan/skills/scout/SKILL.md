@@ -69,7 +69,7 @@ closes: shape
 
 The two are orthogonal and both matter. The **type** says how the ticket gets resolved and whether a human must be present. The **dimension** says what it unblocks downstream: `problem`, `shape`, `approach`, or `verification`. A `task` ticket usually closes no dimension — it unblocks a decision without being one.
 
-When a ticket closes, whoever resolved it updates the tickets it was blocking: move that dimension into their `settled:` list and record what was decided. A resolved decision that never reaches the tickets waiting on it has bought nothing — they will still be planned and built as if the question were open.
+When a ticket closes, whoever resolved it updates the tickets it was blocking: in each one's description, move that dimension into the `settled:` list in place, then post a comment there saying what was decided. The comment carries no YAML block. A resolved decision that never reaches the tickets waiting on it has bought nothing — they will still be planned and built as if the question were open.
 
 A session **claims** a ticket by assigning it to the dev driving the map, **first**, before any work, so concurrent sessions skip it. That assignee _is_ the claim: an open, unassigned ticket is unclaimed.
 

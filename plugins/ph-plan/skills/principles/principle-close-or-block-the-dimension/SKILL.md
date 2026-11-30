@@ -15,7 +15,7 @@ Each of the four dimensions - `problem`, `shape`, `approach`, `verification` - l
 - **Two states only.** Settled or blocked. "Mostly agreed" is open. "We talked about it" is open.
 - **A blocked dimension gets a ticket**, declaring `closes: <dimension>` and blocking the work that depends on it.
 - **Match the ticket to the resolver.** Needs a structure worked out, `shape`. Needs an empirical answer, `approach` via `prototype`. Needs outside facts, `research`.
-- **Closing the ticket updates the blocked work.** Whoever resolves it records which dimension was decided and with what.
+- **Closing the ticket updates the blocked work.** Whoever resolves it edits the `settled:` block in each blocked ticket's description in place, then posts a comment there saying which dimension was decided and with what. The comment carries no block of its own, so each ticket keeps one record. If a description cannot be edited, change nothing on that ticket and tell the human.
 
 **Boundaries:**
 

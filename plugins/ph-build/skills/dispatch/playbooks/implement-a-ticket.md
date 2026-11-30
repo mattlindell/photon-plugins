@@ -21,7 +21,12 @@ playbook it picks to the end.
 4. **Classify the work.** The `settled:` block sizes the rigor; the ticket's own
    shape picks the playbook — new or changed behavior is **Feature**, a
    reproducible defect is **Bug fix**, structure without behavior is
-   **Refactoring**. Name the one you picked and why.
+   **Refactoring**. Name the one you picked and why. A wrong Category role,
+   such as a `bug` that is really an improvement, is not yours to fix: build it
+   anyway while the work is still settled, and note the recategorization in
+   the PR body and in a ticket comment for triage. If the problem statement
+   itself is wrong, halt and narrow `problem` per
+   [Halt or Stall](#halt-or-stall).
 5. **Hand off.** Open the todolist with that playbook's steps and run it. It
    ends in **Opening a PR**, and the ticket key reaches the tracker through
    either the branch name or the `## Why` section — confirm one of the two
@@ -106,8 +111,16 @@ succeed, it is a Stall. Otherwise it is a Halt. When you cannot tell, halt.**
 3. Apply the `halt` row. With no lifecycle section, move a claimed ticket to
    To Do instead, as [Applying a lifecycle row](#applying-a-lifecycle-row)
    says.
-4. Post one comment that names the blocker.
-5. Notify.
+4. Narrow the `settled:` block when the Halt shows a dimension was never
+   settled: a one-way door it left open, a collision with a live ADR, or a
+   wrong problem statement. Move that dimension to `open` in the block in the
+   ticket's description, editing it in place. A Halt for any other reason,
+   such as a ticket too big for one session, leaves the block alone. If the
+   description cannot be edited, leave the block and say so in the comment.
+5. Post one comment that names the blocker. When step 4 narrowed the block,
+   the comment also says what changed and why, for example
+   `shape: settled → open (collides with ADR-0003)`. It carries no YAML block.
+6. Notify.
 
 **Stall** leaves the ticket ready for a rerun once a human fixes the
 environment:

@@ -65,7 +65,9 @@ Work the **frontier**: any ticket whose blockers are all done. For a purely line
 
 Every ticket carries its own `settled:` block naming which of the four dimensions are closed for *that ticket* — `problem`, `shape`, `approach`, `verification`. Tickets in one set often differ: the slice you argued through in detail may be settled on `shape` while its neighbour is not. An agent picks up one ticket, not the plan, so the block has to travel on each one rather than only on the spec. Where `define-done` settled `verification`, its methodology travels the same way: write it onto every ticket, below the acceptance criteria.
 
-Where a dimension is open because a decision ticket will close it, make that decision ticket a blocker of the ticket waiting on it. Whoever closes it updates the blocked tickets' `settled:` blocks — see the `close-or-block-the-dimension` principle.
+Where a dimension is open because a decision ticket will close it, make that decision ticket a blocker of the ticket waiting on it. Whoever closes it edits the `settled:` block in each blocked ticket's description in place, and posts a comment there saying which dimension moved and what decided it — see the `close-or-block-the-dimension` principle.
+
+Each ticket carries exactly one block, near the top of its description. Never post a block in a comment.
 
 Do NOT close or modify any parent issue.
 
