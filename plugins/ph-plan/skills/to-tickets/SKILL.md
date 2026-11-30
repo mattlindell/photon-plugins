@@ -67,7 +67,7 @@ Every ticket carries its own `settled:` block naming which of the four dimension
 
 Where a dimension is open because a decision ticket will close it, make that decision ticket a blocker of the ticket waiting on it. Whoever closes it edits the `settled:` block in each blocked ticket's description in place, and posts a comment there saying which dimension moved and what decided it — see the `close-or-block-the-dimension` principle.
 
-Each ticket carries exactly one block, near the top of its description. Never post a block in a comment.
+Each ticket carries exactly one block, near the top of its description. Never post a block in a comment. If a description cannot be edited, change nothing on that ticket and tell the human.
 
 Do NOT close or modify any parent issue.
 

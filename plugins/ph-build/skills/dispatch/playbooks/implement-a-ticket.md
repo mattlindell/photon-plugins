@@ -22,7 +22,7 @@ playbook it picks to the end.
    shape picks the playbook — new or changed behavior is **Feature**, a
    reproducible defect is **Bug fix**, structure without behavior is
    **Refactoring**. Name the one you picked and why. A wrong Category role,
-   such as a `bug` that is really an improvement, is not yours to fix: build it
+   such as a `bug` that is really an `enhancement`, is not yours to fix: build it
    anyway while the work is still settled, and note the recategorization in
    the PR body and in a ticket comment for triage. If the problem statement
    itself is wrong, halt and narrow `problem` per

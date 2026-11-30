@@ -63,7 +63,8 @@ usually need redoing.
 6. **Mark the dimension settled** in the carrier's block. On a ticket, that
    block sits in the description: edit it in place, then post a comment saying
    `verification: open → settled` and naming the methodology. The comment
-   carries no YAML block.
+   carries no YAML block. If the description cannot be edited, change nothing
+   and tell the human.
 
 ```yaml
 settled: [problem, shape, approach, verification]
@@ -79,7 +80,7 @@ Do not invent a methodology to fill the slot. Emit a decision ticket declaring
 `closes: verification`, blocking the work that depends on it, and leave the
 dimension open. Whoever resolves it, on close, edits the `settled:` block in
 each blocked ticket's description and posts a comment there saying what was
-decided.
+decided. If a description cannot be edited, change nothing on that ticket and tell the human.
 
 An honestly open dimension costs one fallback to test-first defaults. A fabricated
 one costs every agent in the set following a plan that does not fit the work.

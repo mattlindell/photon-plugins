@@ -58,7 +58,7 @@ When a dimension cannot be closed in session, it does not stay open and unowned.
 - Needs an empirical answer nobody can reason to → `closes: approach`, resolved by `prototype`
 - Needs facts from outside the room → `closes: problem` or `closes: approach`, resolved by `research`
 
-Whoever resolves that ticket, on closing it, edits the `settled:` block in each blocked ticket's description in place and posts a comment there saying which dimension was decided and with what. The comment carries no YAML block; the description holds the only one. Sequence irreversible decisions first — a one-way door is cheapest to walk through while you are still in the room with the person who can change their mind.
+Whoever resolves that ticket, on closing it, edits the `settled:` block in each blocked ticket's description in place and posts a comment there saying which dimension was decided and with what. The comment carries no YAML block; the description holds the only one. If a description cannot be edited, change nothing on that ticket and tell the human. Sequence irreversible decisions first — a one-way door is cheapest to walk through while you are still in the room with the person who can change their mind.
 
 ## Ending the session
 
