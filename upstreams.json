@@ -131,10 +131,7 @@
           "pr": "https://github.com/mattlindell/photon-plugins/pull/42",
           "note": "Owed ticket refs are opaque because this repo is public; each names a Linear ticket by the review date and scope.",
           "outcomes": {
-            "plugins/ph-build/skills/architect/": {
-              "state": "owed",
-              "ticket": "linear: pstack-claude sync 2026-11-27, fan-out rewrites"
-            },
+            "plugins/ph-build/skills/architect/": "ported",
             "plugins/ph-build/skills/arena/": "ported",
             "plugins/ph-build/skills/babysit/": "no-change",
             "plugins/ph-build/skills/benchmark-checklist/": "ported",
@@ -147,14 +144,8 @@
             "plugins/ph-build/skills/fix-ci/": "ported",
             "plugins/ph-build/skills/fix-merge-conflicts/": "no-change",
             "plugins/ph-build/skills/get-pr-comments/": "no-change",
-            "plugins/ph-build/skills/how/": {
-              "state": "owed",
-              "ticket": "linear: pstack-claude sync 2026-11-27, fan-out rewrites"
-            },
-            "plugins/ph-build/skills/interrogate/": {
-              "state": "owed",
-              "ticket": "linear: pstack-claude sync 2026-11-27, fan-out rewrites"
-            },
+            "plugins/ph-build/skills/how/": "ported",
+            "plugins/ph-build/skills/interrogate/": "ported",
             "plugins/ph-build/skills/maintain-verification-skill/": "no-change",
             "plugins/ph-build/skills/make-pr-easy-to-review/": "no-change",
             "plugins/ph-build/skills/no-comments/": "ported",
@@ -163,10 +154,7 @@
             "plugins/ph-build/skills/thermo-nuclear-code-quality-review/": "no-change",
             "plugins/ph-build/skills/thermo-nuclear-review/": "no-change",
             "plugins/ph-build/skills/typescript-best-practices/": "no-change",
-            "plugins/ph-build/skills/why/": {
-              "state": "owed",
-              "ticket": "linear: pstack-claude sync 2026-11-27, fan-out rewrites"
-            },
+            "plugins/ph-build/skills/why/": "ported",
             "plugins/ph-build/skills/principles/principle-*/": "ported",
             "plugins/ph-build/skills/dispatch/playbooks/": "ported",
             "plugins/ph-build/skills/dispatch/references/": "ported",
@@ -180,10 +168,7 @@
             "plugins/ph-lib/skills/operator-tools/automate-me/": "no-change",
             "plugins/ph-lib/skills/operator-tools/bro/": "no-change",
             "plugins/ph-lib/skills/operator-tools/recall/": "ported",
-            "plugins/ph-lib/skills/operator-tools/reflect/": {
-              "state": "owed",
-              "ticket": "linear: pstack-claude sync 2026-11-27, fan-out rewrites"
-            },
+            "plugins/ph-lib/skills/operator-tools/reflect/": "ported",
             "plugins/ph-lib/skills/operator-tools/what-did-i-get-done/": "no-change"
           },
           "candidates": [

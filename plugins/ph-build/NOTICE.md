@@ -145,16 +145,23 @@ adds one:
   running unconditionally.
 - Every fan-out skill gained a **hard cap** it did not have. `swarm` had no
   default and no ceiling; `arena`'s invitation to "spawn more" is removed;
-  `why` capped at four investigators; `maintain-verification-skill` capped at
-  five readers.
+  `interrogate` runs three adversaries where upstream runs four;
+  `maintain-verification-skill` capped at five readers.
 - `opening-a-pr` ran `interrogate` plus `/deslop` plus `/no-comments` on the tail
   of *every* playbook — a flat four agents per run. `interrogate` is now
   conditional on a one-way door.
 - `feature` step 4's mandatory delegation ("no skip-with-reason escape") is now
   conditional on size and on one-way doors.
 - `show-me-your-work` spawned a cross-model reviewer every run; now conditional.
-- `architect` Phase C keeps its no-human-checkpoint default, correct for an
-  unattended harness, but gained a one-way-door exception.
+- `architect` keeps upstream's short brief but stops at a one-way door the spec
+  left open and files a decision ticket. For a large or contested design it
+  names `/arena` for the human to run, where upstream runs `arena` itself.
+- `interrogate` keeps its adversaries on the `panel` tier, three distinct model
+  families. Proof by run filters what they report; cross-family diversity widens
+  what they find. Upstream states the intent through its `in-your-own-words`
+  skill, which this fork does not carry, so the skill states it inline.
+- `why` names the project's issue tracker as part of the record it reads,
+  beside commits and PR discussions.
 
 **Model policy.** Upstream stamps Claude model slugs into skill bodies from a
 `models.json` via a generator. Both are dropped. Skills now name a **tier** on a
@@ -178,11 +185,14 @@ as steps in the code's words, noting that a run reports only the first rule it
 finds broken.
 
 **Invocation.** Every upstream skill was model-invocable, which is why the
-machinery fired unprompted. `architect`, `arena`, `interrogate`, `swarm`,
+machinery fired unprompted. `arena`, `interrogate`, `swarm`,
 `thermo-nuclear-review`, `thermo-nuclear-code-quality-review`, and
 `maintain-verification-skill` are now user-invoked only, as is `correct`.
 Capability retained; auto-invocation removed. `thermo-nuclear-review` runs
 inline; upstream's `thermo-nuclear-review-subagent` agent is not carried.
+Fan-out is a sufficient reason for human-only Reach
+([ADR-0008](../../docs/adr/0008-human-only-reach-gates-fan-out.md)), so
+`architect`, which no longer fans out, is model-invocable again.
 
 **Cross-plugin.** References to skills that moved to `ph-lib` are namespaced.
 References into `ph-plan` are optional with a defined fallback, so `ph-build`

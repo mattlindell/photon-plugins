@@ -8,9 +8,9 @@ jobs, and an agent should know which one it's doing.
   dimensions are settled: `problem`, `shape`, `approach`, and `verification`.
 - **`ph-build`** runs unattended. It reads that spec and spends effort only on
   the dimensions still open. Fully settled work goes straight to
-  implementation. Multi-agent panels, such as parallel architecture drafts,
-  competing implementations, and cross-model review, run only for changes
-  that are hard to undo. Those are schema changes, public APIs, auth, billing,
+  implementation. Multi-agent panels, such as competing designs or
+  implementations and cross-model review, run only for changes that are hard
+  to undo. Those are schema changes, public APIs, auth, billing,
   and data deletion. Every fan-out has a hard cap on how many agents it
   starts.
 

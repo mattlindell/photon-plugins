@@ -70,19 +70,20 @@ that carries it.
 Per the MIT license, modifications are permitted. Changes to the imported skills
 in this plugin:
 
-- Frontmatter: the five imported operator tools gained
+- Frontmatter: four of the five imported operator tools gained
   `disable-model-invocation: true`, and their descriptions were rewritten as
   human-facing one-liners with trigger lists stripped, per this repository's
   convention for user-invoked skills. `sitrep` also gained
   `disable-model-invocation: true`, but keeps upstream's description with only
-  the command renamed, so it stays a clean port.
-- `reflect`: the stamped `## Models` section, which named Claude model slugs and
-  pointed at upstream's generator, was replaced with a `## Fan-out` section
-  stating a fixed four agents on the `judgment` tier. Tiers name an effort rung
-  rather than a model, so the skill ports across harnesses. The four in-body
-  links to the old `#models` anchor were repointed.
-- `recall`: its dependency on the `why` skill was made optional with a defined
-  fallback, so the library does not depend on a consumer.
+  the command renamed, so it stays a clean port. `reflect` stays model-invocable
+  with upstream's description, because it spawns no agents
+  ([ADR-0008](../../docs/adr/0008-human-only-reach-gates-fan-out.md)).
+- `reflect`: runs in the main thread with no agents, as upstream does. It
+  keeps the structural-enforcement check and the approval gate as numbered
+  steps of their own, and keeps routing substantive edits and description
+  tuning to `plugin-dev:skill-development`, which upstream dropped. Upstream's
+  rule against editing a skill under `plugins/cache/` is generalized from
+  pstack to any plugin.
 - `automate-me`: its pointer to the `poteto-mode` skill, which this fork does not
   carry, was redirected to `writing-for-agents`.
 - `automate-me`, `reflect`: Codex platform-mapping links were removed; the

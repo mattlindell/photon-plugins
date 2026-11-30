@@ -29,7 +29,9 @@ the agent system, never on a work product.
 
 ## Operator tools (10)
 
-All user-invoked — type `/ph-lib:<name>`.
+All user-invoked except `reflect` — type `/ph-lib:<name>`. `reflect` runs in the
+main thread with no subagents, so it is also model-invocable when you say "reflect"
+([ADR-0008](../../docs/adr/0008-human-only-reach-gates-fan-out.md)).
 
 | Skill | What it does |
 | --- | --- |
@@ -38,7 +40,7 @@ All user-invoked — type `/ph-lib:<name>`.
 | `caveman` | Compress agent verbosity |
 | `handoff` | Compact the conversation into a handoff document for another agent |
 | `recall` | Rebuild your recent working context into a current-state brief |
-| `reflect` | Review the active transcript and route learnings to concrete skill edits |
+| `reflect` | Mine the active transcript and route learnings to concrete skill edits |
 | `sitrep` | Catch up on what changed in this chat and what waits on you, with pictures on a scratch HTML page |
 | `teach` | Build a durable learning curriculum within this workspace |
 | `wait-what` | That last message did not land — re-pitch it |
@@ -52,14 +54,9 @@ Claude Code has no plugin dependency mechanism — `plugin.json` has no
 `dependencies` field — so the requirement is enforced at runtime by `ph-build`'s
 `SessionStart` hook, which degrades loudly when `ph-lib` is missing.
 
-One skill here reaches into a hat plugin, and it does so optionally: `recall`
-uses `ph-build:why`'s source investigators when they are installed, and runs the
-sweep itself when they are not. The library never hard-depends on a consumer.
-
-`reflect` is the one library skill that spawns subagents, but its four agents are
-hard-coded — three reviewers on distinct prompt templates plus a synthesizer that
-expects all three. It reads no configuration, so it needs nothing from
-`ph-build` either.
+The library never depends on a consumer. `recall` runs its own sweep of the
+shared record, one investigator per source. `reflect` points at `ph-build`'s
+`principle-encode-lessons-in-structure` as further reading and works without it.
 
 ## Structure
 
@@ -69,7 +66,7 @@ ph-lib/
   NOTICE.md                       — upstream attribution
   skills/
     primitives/                   — 4 skills, model-invocable
-    operator-tools/               — 10 skills, user-invoked
+    operator-tools/               — 10 skills, user-invoked except reflect
 ```
 
 Each skill carries an `agents/openai.yaml` portability sidecar.

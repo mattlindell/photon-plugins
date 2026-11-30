@@ -90,6 +90,16 @@ describe("find-transcript", () => {
     expect(candidates(dir).map(({ path }) => path)).toEqual([nested, sub, flat]);
   });
 
+  test("candidates include Zstd-compressed transcripts only when asked, within the depth", () => {
+    const dir = tempDir();
+    const plain = transcript(dir, "plain.jsonl", [meta], 100);
+    const shallow = transcript(dir, "shallow.jsonl.zst", [meta], 200);
+    const deep = transcript(dir, "2026/11/07/rollout.jsonl.zst", [meta], 300);
+    expect(candidates(dir).map(({ path }) => path)).toEqual([plain]);
+    expect(candidates(dir, 2, { includeCompressed: true }).map(({ path }) => path)).toEqual([shallow, plain]);
+    expect(candidates(dir, Infinity, { includeCompressed: true }).map(({ path }) => path)).toEqual([deep, shallow, plain]);
+  });
+
   test("findTranscript returns the newest transcript whose opening prompt carries the fragment", async () => {
     const dir = tempDir();
     transcript(dir, "old.jsonl", [meta, user("review issue 59")], 100);

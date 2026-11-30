@@ -49,11 +49,12 @@ expensive mistake available here.
 
 ## The gate
 
-`architect`, `arena`, `interrogate`, and `swarm` are human-only; the agent never
-fires them. They are for a **one-way door**: a schema change, public API
-surface, irreversible data handling, auth, or billing. When the spec has already
-settled the door, the agent builds. When it hasn't, the agent stops, writes a
-decision ticket, and names the skill for you to run, such as `/architect`.
+`arena`, `interrogate`, and `swarm` are human-only, because each fans out across
+several agents or models; the agent never fires them. They are for a **one-way
+door**: a schema change, public API surface, irreversible data handling, auth,
+or billing. When the spec has already settled the door, the agent builds. When
+it hasn't, the agent stops, writes a decision ticket, and names the skill for
+you to run, such as `/architect` or `/arena`.
 
 Vague but reversible work just gets built — you course-correct on review, which
 is cheaper than a panel.
@@ -69,21 +70,26 @@ and lives in the fan-out policy `/ph-build:setup-ph-build` writes — one file
 holding tiers, per-skill caps, and per-playbook budgets, so "what will this cost
 me" is one read rather than nine.
 
+Rerun `/ph-build:setup-ph-build` after an upgrade that changes a cap. A policy
+written before 2.5.0 still caps `how` on `scan` and lists `why` and `architect`
+fan-out that no longer exists.
+
 All four dimensions settled means `scoped`. Deep reasoning is wasted on work
 whose thinking is done.
 
 | Skill | Tier | Cap |
 | --- | --- | --- |
-| `architect` | `divergent` | 3 runners |
 | `arena` | `divergent` | 3 candidates + 1 judge |
-| `interrogate` | `panel` | 3 reviewers |
+| `interrogate` | `panel` | 3 adversaries |
 | `swarm` | `scoped` | 6 workers |
-| `how` | `scan` | 3 explorers + 1 explainer |
-| `why` | `scan` | 4 investigators + 1 synthesizer |
+| `how` | `judgment` | 1 explainer |
 | `maintain-verification-skill` | `scan` | 5 readers |
 
-Per-skill caps do not bound nesting — `architect` runs `how`, `why`, and `arena`
-inside itself. That is what the **playbook budgets** are for.
+`why` and `architect` spawn no agents, so they have no cap.
+
+Per-skill caps do not bound nesting — one bug-fix run can spend an investigation
+delegate, a build delegate, a reviewer, and a `how` explainer that a delegate
+calls. That is what the **playbook budgets** are for.
 
 ## Entry points
 
@@ -100,8 +106,8 @@ documents that disagreed — see
 
 Direct entry when the intent is specific: `how`, `why`, `tdd`, `babysit`.
 
-The seven expensive skills are **user-invoked only** — `architect`, `arena`,
-`interrogate`, `swarm`, `thermo-nuclear-review`,
+The six expensive skills are **user-invoked only** — `arena`, `interrogate`,
+`swarm`, `thermo-nuclear-review`,
 `thermo-nuclear-code-quality-review`, `maintain-verification-skill`. Capability
 kept; auto-invocation removed, because every upstream skill being
 model-invocable is why the machinery fired unprompted.
