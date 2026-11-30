@@ -40,7 +40,11 @@ mise x java@temurin-21.0.13+9.0.LTS -- python .claude/skills/foreman-claims/scri
   downloaded once to `~/.cache/foreman-claims/` (override with
   `FOREMAN_CLAIMS_CACHE`). Java is Temurin 21.0.13. Any Java 11+ on `PATH` also
   works without `mise x`.
-- **Run time.** 17 TLC runs, about a minute in total.
+- **Run time.** 17 TLC runs, about a minute in total. Most of that minute is
+  the passing checks; a violation is found in seconds. A check that *passes*
+  in `lock-goes-stale` explores every overlapping interleaving and took over
+  ten minutes when measured once, so expect the run to slow down sharply once
+  F3 and F4 are fixed.
 - **Subsets.** Use `--only SlotBound` or `--only @ideal` to run fewer checks.
   Add `--trace` to print TLC's counterexample for every check that did not
   pass.
