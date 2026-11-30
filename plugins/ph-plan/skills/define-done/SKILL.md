@@ -60,7 +60,11 @@ usually need redoing.
    every ticket: an agent picks up one ticket, not the whole plan. In a live
    session, state the methodology as a decision the user can confirm, the same
    way `grilling` puts every other decision to them.
-6. **Mark the dimension settled** in the carrier's block.
+6. **Mark the dimension settled** in the carrier's block. On a ticket, that
+   block sits in the description: edit it in place, then post a comment saying
+   `verification: open → settled` and naming the methodology. The comment
+   carries no YAML block. If the description cannot be edited, change nothing
+   and tell the human.
 
 ```yaml
 settled: [problem, shape, approach, verification]
@@ -74,7 +78,9 @@ with no baseline.
 
 Do not invent a methodology to fill the slot. Emit a decision ticket declaring
 `closes: verification`, blocking the work that depends on it, and leave the
-dimension open. Whoever resolves it updates the blocked tickets on close.
+dimension open. Whoever resolves it, on close, edits the `settled:` block in
+each blocked ticket's description and posts a comment there saying what was
+decided. If a description cannot be edited, change nothing on that ticket and tell the human.
 
 An honestly open dimension costs one fallback to test-first defaults. A fabricated
 one costs every agent in the set following a plan that does not fit the work.

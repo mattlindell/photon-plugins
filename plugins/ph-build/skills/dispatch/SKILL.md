@@ -58,8 +58,11 @@ loudly or, worse, returns a real ticket that is not yours.
 
 Fetch the whole ticket — title, body, acceptance criteria, comments, linked
 issues, and any attached spec. Comments frequently carry the real constraints,
-and the `settled:` block written during triage often lives in one rather than in
-the ticket body.
+and they record each change to the `settled:` block with its reason.
+
+Read the `settled:` block from the ticket's description. That block is the only
+current one. A YAML block found only in a comment is legacy: use it only when
+the description has none, and say that you did.
 
 State the ticket's key and title before you start. A fetch that returned the
 wrong ticket shows up there, before any work is built on it.
