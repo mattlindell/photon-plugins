@@ -14,6 +14,21 @@ When a skill mentions a role (e.g. "apply the AFK-ready triage label"), use the 
 
 Edit the "Label in our tracker" column to match whatever vocabulary you actually use.
 
+## Category roles
+
+A Category role records the kind of work a ticket is. Every triaged ticket carries exactly one: `bug` (something is broken) or `enhancement` (new feature or improvement). `to-tickets` sets it when it creates a ticket, and `triage` sets or corrects it. Specs, `scout` decision tickets, and tickets `intake` routes carry none.
+
+| Category      | Written as          | Also read as |
+| ------------- | ------------------- | ------------ |
+| `bug`         | label `bug`         |              |
+| `enhancement` | label `enhancement` |              |
+
+"Written as" is `label <name>` or `issue type <name>`. Labels are the default. Use `issue type` only when the team already records the kind of work as an issue type. On Jira, when `enhancement` is an issue type, it must be the ticket issue type `issue-tracker.md` names, so every ticket `to-tickets` creates is an `enhancement`.
+
+"Also read as" lists other values on this tracker that read as the role, for example `feature` or `improvement` for `enhancement`. Skills read these but never write them. A tracker value that maps to no role, such as `documentation`, is an extra label, not a category.
+
+To recategorize a ticket, edit the label or the issue type field in place. Never move or recreate the ticket. If the tracker rejects the edit, leave the ticket as it is and say so in the triage comment. Never fill a custom field for a category.
+
 ## Claim roles
 
 A Claim role records where an agent is with a ticket. `/ph-build:foreman` applies `agent-claimed` when it claims a ticket, and unattended ticket runs move it on from there. A ticket run that stalls applies `agent-stalled` even to a ticket nobody claimed. A Claim role is a sub-state of `ready-for-agent`: a ticket carries one only while it is `ready-for-agent`, and loses it when triage moves the ticket on. A ticket carries at most one Claim role at a time.
