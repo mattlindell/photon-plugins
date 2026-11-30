@@ -56,10 +56,11 @@ python scripts/lint-links.py --exclude product-team # relative links, heading an
 python scripts/lint-handoffs.py                     # no Handoff into a human-only skill
 python scripts/lint-upstreams.py                    # upstreams.json vs UPSTREAMS.md vs NOTICE lineage; --apply regenerates the Pin table
 python scripts/lint-lifecycle.py                    # Work item lifecycle tables: this repo's tracker doc and setup-ph-plan seeds
+python scripts/lint-roles.py                        # Category and Claim role tables: this repo's triage-labels doc and the setup-ph-plan seed
 python scripts/bump-versions.py --worktree          # semver floor for what you changed
 ```
 
-All six run in CI on every PR (`.github/workflows/checks.yml`), alongside
+All seven run in CI on every PR (`.github/workflows/checks.yml`), alongside
 `ruff check`, `ruff format --check`, `basedpyright` over `scripts/` and
 `.claude/skills/`, the repo-check tests, and the plugin and repo-local skill
 Python tests (see Script tests).
@@ -67,14 +68,14 @@ Python tests (see Script tests).
 The scripts are typed and must stay clean at both. `pyproject.toml` holds the
 config so Zed and CI agree; `scripts/_manifest.py` carries the TypedDicts for
 the manifests so JSON is shaped once at the boundary rather than leaking `Any`
-through every caller, and `scripts/_markdown.py` reads frontmatter and skips
-fenced code the same way for every check.
+through every caller, and `scripts/_markdown.py` reads frontmatter, skips
+fenced code, and finds the table under a heading the same way for every check.
 
 ```bash
 uvx ruff check scripts/ .claude/skills/ && uvx ruff format scripts/ .claude/skills/ && basedpyright
 ```
 
-Run the six repo checks before any commit that touches plugin structure.
+Run the seven repo checks before any commit that touches plugin structure.
 `lint-links.py` matters most after a rename — a renamed heading silently orphans every anchor
 pointing at it, which is how two bugs shipped during the reorganization. It also checks
 backtick-quoted paths such as `` `playbooks/feature.md` ``, but only when the first segment is
@@ -112,6 +113,19 @@ Event, Actor, and Action; exactly one row each for `start`, `review requested`,
 `PR merged`, and `halt`; and an actor of `agent`, `automation`, or `none`. This
 repo's `docs/agents/issue-tracker.md` and every `setup-ph-plan`
 `issue-tracker-*.md` seed must carry the table.
+
+`lint-roles.py` holds the role tables in `triage-labels.md` to their contracts.
+`## Category roles` follows
+[ADR-0009](docs/adr/0009-category-roles-are-declared-per-repo.md): columns
+Category, Written as, and Also read as; exactly one row each for `bug` and
+`enhancement`; and every Written as value is `label <name>` or
+`issue type <name>`. `## Claim roles` keeps columns Claim role, Written as, and
+Meaning, with exactly one row each for `agent-claimed`, `agent-working`, and
+`agent-stalled`. This repo's `docs/agents/triage-labels.md` and the
+`setup-ph-plan` `triage-labels.md` seed must carry Category roles. The seed must
+also carry Claim roles. The repo doc may omit that section, because a repo
+without it writes each Claim role as a plain label, but a table it does carry
+must keep the shape.
 
 ### Script tests
 
