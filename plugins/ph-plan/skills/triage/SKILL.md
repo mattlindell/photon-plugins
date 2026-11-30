@@ -24,8 +24,14 @@ Every comment or issue posted to the issue tracker during triage **must** start 
 
 Two **category** roles:
 
-- `bug` — something is broken
-- `enhancement` — new feature or improvement
+- **bug**: something is broken
+- **enhancement**: new feature or improvement
+
+Write a category the way the mapping's Category roles table says: a label or an issue type, under whatever name the table gives. A value in its "Also read as" column reads as that role; never write one. A tracker value that maps to no role, such as `documentation`, is an extra label. Leave it alone, and don't count it as the category.
+
+To recategorize, edit the label or the issue type field in place. Never move or recreate the ticket. If the tracker rejects the edit (on Jira, an incompatible workflow or field configuration between the two types), leave the ticket as it is, flag the mismatch to the maintainer in your triage comment, and carry on. Never fill a custom field.
+
+For a PR, where categories are written as issue types, the PR has no type to set. Its category is the brief's `**Category:**` line, and that line counts as its one category role.
 
 Five **state** roles:
 
@@ -39,7 +45,7 @@ For a PR, the same states read against the attached code: `ready-for-agent` mean
 
 Every triaged issue should carry exactly one category role and one state role. If state roles conflict, flag it and ask the maintainer before doing anything else.
 
-These are canonical role names — the actual label strings used in the issue tracker may differ. The mapping should have been provided to you. If not, tell the user to run `/setup-ph-plan`.
+These are canonical role names. The label strings and issue types in the tracker may differ. The mapping should have been provided to you. If not, tell the user to run `/setup-ph-plan`. If the mapping has no Category roles table, ask the maintainer how this tracker records a category before writing one.
 
 State transitions: an unlabeled issue normally goes to `needs-triage` first; from there it moves to `needs-info`, `ready-for-agent`, `ready-for-human`, or `wontfix`. `needs-info` returns to `needs-triage` once the reporter replies. The maintainer can override at any time — flag transitions that look unusual and ask before proceeding.
 

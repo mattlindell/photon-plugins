@@ -9,7 +9,7 @@ disable-model-invocation: true
 Scaffold the per-repo configuration that the engineering skills assume:
 
 - **Issue tracker** — where issues live (GitHub by default; GitLab, Jira, Linear, and local markdown also have routes)
-- **Triage labels** — the strings used for the five canonical triage roles
+- **Triage labels** — the strings used for the five canonical triage roles, and whether categories are written as labels or issue types
 - **Domain docs** — where `CONTEXT.md` and ADRs live, and the consumer rules for reading them
 - **Work item lifecycle** — what happens to a ticket's status, and who does it, as an unattended ticket run starts, opens a PR, merges, or halts
 
@@ -52,7 +52,7 @@ Default posture: these skills were designed for GitHub. If a `git remote` points
 
 Record the choice in `docs/agents/issue-tracker.md`. The GitHub and GitLab templates carry a "PRs as a request surface" flag, defaulted **off** — leave it off and don't raise it; a user who wants external PRs in the triage queue can flip the flag in the file later.
 
-**Jira follow-ups.** Ask where specs, maps, and research live: in a wiki such as Confluence (recommended when the team has one), or as Jira issues. In the template's **Specs, maps, and research** section, keep the subsection that matches, delete the other, and drop the kept subsection's `###` heading. Then collect the template's coordinates and substitute them throughout: the site, project key, ticket issue type, and effort issue type, plus the space key and the page that holds effort pages when specs live in a wiki. Use only standard issue types. Leave out anything that depends on a custom issue type or a custom field.
+**Jira follow-ups.** Ask where specs, maps, and research live: in a wiki such as Confluence (recommended when the team has one), or as Jira issues. In the template's **Specs, maps, and research** section, keep the subsection that matches, delete the other, and drop the kept subsection's `###` heading. Then collect the template's coordinates and substitute them throughout: the site, project key, ticket issue type, and effort issue type, plus the space key and the page that holds effort pages when specs live in a wiki. Use only standard issue types. Leave out anything that depends on a custom issue type or a custom field. Bug, Story, and Task are standard types, so a repo that writes categories as issue types (Section B) still keeps this rule. Triage never fills a custom field; what it finds goes in the brief.
 
 **Linear follow-ups.** Collect the team key and the project name. Then ask one question:
 
@@ -64,11 +64,15 @@ Neither the Jira nor the Linear template names a connection method. Don't add on
 
 **Section B — Triage label vocabulary.** Skip this section entirely if the `triage` skill isn't installed (exploration told you) — an uninstalled skill needs no labels.
 
-If it is installed, ask exactly one question:
+If it is installed, ask two questions, one at a time:
 
 > Do you want to keep the default triage labels? (recommended: **yes**)
 
 The defaults are the five canonical roles, each label string equal to its name: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. On **yes**, write them as-is. Only if the user says no — usually because their tracker already uses other names (e.g. `bug:triage` for `needs-triage`) — collect the overrides so `triage` applies existing labels instead of creating duplicates.
+
+> Write categories as labels? (recommended: **yes**)
+
+This fills the "Category roles" table, which records how the tracker writes a ticket's `bug` or `enhancement` category. On **yes**, each role is written as a label. Before you draft it, list the tracker's existing labels. Where one already means the role, write the role as that label and list the tracker's other synonyms under "Also read as" (Linear ships `Bug`, `Feature`, and `Improvement`, for example). Otherwise write the label named after the role. Answer **no** only when the team already records the kind of work as an issue type. Then write each role as `issue type <name>`. On Jira, `enhancement` must be the ticket issue type from Section A, so `to-tickets` never creates a ticket that contradicts its category. When the user wants a different type for `enhancement`, change the ticket issue type to match, or keep categories as labels. Skip this question on local markdown, which records the category as a `Category:` line; keep the defaults.
 
 Either way, seed the "Claim roles" section from the template with its defaults. Don't ask about it: `/ph-build:foreman` reads it, and a user who wants a custom field instead of labels can edit the file later.
 
@@ -140,7 +144,7 @@ The block:
 
 Include the `### Triage labels` sub-block, and write `docs/agents/triage-labels.md`, only when `triage` is installed and Section B ran. When it isn't, both are omitted.
 
-When Section B ran on GitHub, GitLab, or Linear, create each configured label the tracker lacks with `gh label create` or `glab label create`. On Linear, create it as a workspace-level label through whatever Linear access the runner has. Skip label creation for Jira, which creates a label the first time an issue uses it, and for local markdown, which has no labels.
+When Section B ran on GitHub, GitLab, or Linear, create each configured label the tracker lacks, including any `label` row in the Category roles table, with `gh label create` or `glab label create`. On Linear, create it as a workspace-level label through whatever Linear access the runner has. Skip label creation for Jira, which creates a label the first time an issue uses it, and for local markdown, which has no labels.
 
 Then write the docs files using the seed templates in this skill folder as a starting point:
 
