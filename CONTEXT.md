@@ -190,7 +190,8 @@ Halt that finds a dimension was never settled — edits that block in place and
 posts a comment saying what changed and why. The comment carries no block of
 its own, so there is one record to read. A change may narrow as well as widen.
 Each Dimension the block settles beyond `problem` cites the recorded decision
-that closed it.
+that closed it. See
+[ADR-0008](docs/adr/0008-the-settled-block-has-one-home.md).
 
 ## Harness
 
@@ -365,8 +366,10 @@ per-Harness and written by a setup skill. All four dimensions settled means
 ## Decision ticket
 
 A ticket whose purpose is to close a Dimension for other tickets rather than to
-ship anything. Whoever closes it — human or agent — updates the blocked tickets'
-Rigor signal on close, recording which dimension was decided and with what.
+ship anything. Whoever closes it — human or agent — edits the `settled:` block
+in each blocked ticket's description in place, and posts a comment there saying
+which dimension was decided and with what. The comment carries no block of its
+own.
 
 ## Scout map
 

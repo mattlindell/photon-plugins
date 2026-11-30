@@ -46,7 +46,9 @@ Overstating it means a builder skips a question nobody answered, so be honest.
 
 A dimension that cannot be closed in session does not stay open and unowned. It
 becomes a **decision ticket** declaring `closes: <dimension>`, blocking the work
-that depends on it. Whoever resolves it updates the blocked tickets on close.
+that depends on it. Whoever resolves it edits the `settled:` block in each
+blocked ticket's description on close, and posts a comment saying what changed
+and why.
 
 ## Skills
 

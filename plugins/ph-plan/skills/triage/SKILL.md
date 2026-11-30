@@ -75,7 +75,7 @@ Show counts and a one-line summary per item. Let the maintainer pick.
 4. **Grill (if needed).** If the request needs fleshing out, call the Skill tool twice, for `grilling` and `domain-modeling`, and grill it into shape a round of questions at a time, sharpening domain terms and updating `CONTEXT.md`/ADRs inline as decisions land.
 
 5. **Apply the outcome:**
-   - `ready-for-agent` — post an agent brief comment ([references/AGENT-BRIEF.md](references/AGENT-BRIEF.md)).
+   - `ready-for-agent` — post an agent brief comment ([references/AGENT-BRIEF.md](references/AGENT-BRIEF.md)), and write the settled block into the description ([The settled block](#the-settled-block)).
    - `ready-for-human` — same structure as an agent brief, but note why it can't be delegated (judgment calls, external access, design decisions, manual testing).
    - `needs-info` — post triage notes (template below).
    - `wontfix` — close, with the comment depending on *why*:
@@ -106,14 +106,26 @@ If the maintainer says "move #42 to ready-for-agent", trust them and apply the r
 
 Capture everything resolved during grilling under "established so far" so the work isn't lost. Questions must be specific and actionable, not "please provide more info".
 
-When an issue reaches `ready-for-agent`, its **`problem` dimension is settled** — that is what triage exists to establish, and the notes above are the evidence. Write the block onto the issue so whatever builds it knows:
+## The settled block
+
+When an issue reaches `ready-for-agent`, write its `settled:` block.
+
+**Settle what the record proves, not what the ticket's size suggests.**
+
+- `problem` is settled at `ready-for-agent`. Establishing what is wrong and why it matters is what triage exists to do.
+- `shape` or `approach` is settled only when the triage record holds the decision that closed it: a maintainer choice recorded during the grilling step, or acceptance criteria in the brief that pin the structure or the build path. Under the block, write one line for each such dimension that cites that decision. With no decision to cite, the dimension stays open.
+- `verification` is never settled by triage. When `problem`, `shape`, and `approach` are all settled, call the Skill tool with `define-done` in the same session. It settles `verification` and writes the methodology onto the issue.
 
 ```yaml
-settled: [problem]
-open: [shape, approach, verification]
+settled: [problem, shape]
+open: [approach, verification]
 ```
 
-Do not claim more than triage actually closed. Establishing *what* is wrong and why it matters says nothing about what shape the fix takes. An issue that goes on to `to-spec` or `to-tickets` gets its block widened there.
+- shape: one `RetryPolicy` per queue, not per job (maintainer, grilling Q3, 2026-11-12).
+
+**The block lives in the description, once.** Put it near the top of the issue's description and edit it in place. Never post a block in a comment. Each time you change a dimension's state, also post a comment that says what changed and why, citing the decision, for example `shape: open → settled (grilling Q3)`. That comment carries no YAML block. If you cannot edit the description, change nothing, tell the maintainer, and carry on with the rest of triage.
+
+An issue that goes on to `to-spec` or `to-tickets` gets its block widened there, under the same rule.
 
 ## Resuming a previous session
 

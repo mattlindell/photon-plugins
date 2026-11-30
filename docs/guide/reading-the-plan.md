@@ -30,6 +30,28 @@ Together, the settled dimensions are the
 [rigor signal](../../CONTEXT.md#rigor-signal). Read the block first. It tells
 you which questions you must not ask again and which ones are still yours.
 
+A ticket has exactly one block, near the top of its description. Whoever
+changes it edits it there and posts a comment that says what changed and why,
+such as `approach: open → settled (SF-37)`. The comments are the history of the
+block. The description holds the current state. A block that a ticket carries
+only in a comment is from before this rule, and `ph-build` reads it only when
+the description has none.
+
+When triage settles a dimension other than `problem`, it writes a line under
+the block that cites the decision:
+
+```yaml
+settled: [problem, shape]
+open: [approach, verification]
+```
+
+- shape: one `Order` type for guest and signed-in checkouts (shop owner, triage
+  grilling, Q2).
+
+Triage leaves a dimension open when it has no decision to cite. It never
+settles `verification`. When triage settles the other three, it hands off to
+`define-done`, which settles `verification` in the same session.
+
 ## The four dimensions
 
 Each dimension closes a different kind of question. The examples come from the
@@ -231,8 +253,10 @@ The `closes:` line names the dimension that the ticket closes for the tickets
 it blocks. When SF-37 closed, its comment gave the answer: guests can use an
 embedded card form, and express wallet buttons and saved-card quick pay need an
 account. The comment linked a research page that cites the payment provider's
-documentation for each claim. Then whoever closed SF-37 moved `approach` to
-`settled` on SF-43 and SF-46.
+documentation for each claim. Then whoever closed SF-37 edited the settled
+block in the descriptions of SF-43 and SF-46, moving `approach` to `settled`.
+They also posted a comment on each, `approach: open → settled (SF-37)`, so the
+reason for the change sits beside the block.
 
 Follow the decision forward and you find it three times. The map's Decisions
 so far has a one-line summary. The spec's Checkout page section states the
@@ -247,8 +271,8 @@ often live there, not in the ticket body.
 
 Hand any spec or ticket to `ph-build` with `/ph-build:dispatch`. Follow it with
 the ticket key or a link to the spec, for example `/ph-build:dispatch SF-43`.
-`dispatch` fetches the ticket with its comments, finds the settled block, and
-decides how much work the build needs. The `implement` agent in `ph-build` isn't
+`dispatch` fetches the ticket with its comments, reads the settled block in
+the description, and decides how much work the build needs. The `implement` agent in `ph-build` isn't
 a second way in. It runs `dispatch` too.
 
 The settled block decides what `dispatch` does next:
@@ -329,15 +353,23 @@ Don't decide again yourself. Escalate:
    comments.
 4. Let them decide. If the decision stands, build on it. If it changes, they
    move the dimension from `settled` to `open` and settle it again, in a
-   grilling session or with a new decision ticket. Then they update the settled
-   block to match.
+   grilling session or with a new decision ticket. Each time, they edit the
+   settled block in the description and post a comment that says what changed
+   and why.
 
 Don't edit a settled block yourself, and don't build around the decision while
 you wait.
 
-`ph-build` works the same way. If a ticket contradicts an ADR that's still in
+`ph-build` stops too. If a ticket contradicts an ADR that's still in
 force, it stops and names both the ADR and the line of the ticket. It doesn't
-pick a side.
+pick a side. It moves the dimension that the collision touches back to `open`
+in the block and says so in its comment, so the ticket goes back to triage
+with the open question named.
+
+A builder that finds the wrong category on a ticket, such as a bug that is
+really an improvement, doesn't stop. It builds the ticket if the work is still
+settled, and notes the new category in the pull request and in a ticket
+comment for triage.
 
 ## Where specs and tickets live
 
