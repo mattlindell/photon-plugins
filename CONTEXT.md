@@ -184,6 +184,14 @@ carries, so fan-out can scale to it. Produced by the Planning front-end, which i
 the only part of the system that knows how much uncertainty it removed. Its
 absence is why model tuning alone could not control cost.
 
+On a ticket it is a single `settled:` block in the description. Whoever
+changes the dimension state — triage, the closer of a Decision ticket, or a
+Halt that finds a dimension was never settled — edits that block in place and
+posts a comment saying what changed and why. The comment carries no block of
+its own, so there is one record to read. A change may narrow as well as widen.
+Each Dimension the block settles beyond `problem` cites the recorded decision
+that closed it.
+
 ## Harness
 
 Where an agent runs and whether a human is present. **Interactive** — a person is
@@ -242,6 +250,17 @@ The triage role a ticket carries: `needs-triage`, `needs-info`,
 `ready-for-agent`, `ready-for-human`, or `wontfix`. It records who can act on
 the ticket next, not how far the work has progressed. Each repo maps the roles
 in `docs/agents/triage-labels.md`.
+
+## Category role
+
+The kind of work a ticket is: `bug` or `enhancement`, exactly one per ticket.
+Only triage acts on it: a `bug` is reproduced, and a rejected `enhancement` is
+recorded in `.out-of-scope/`. Each repo maps the roles in
+`docs/agents/triage-labels.md`, written as a label or an issue type, with
+aliases that also read as the role (`feature` and `improvement` as
+`enhancement`). A tracker value that maps to no role, such as `documentation`,
+is an extra label, not a category. An issue type is one way to write a
+Category role, not the role itself.
 
 ## Halt
 
