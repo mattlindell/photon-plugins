@@ -184,14 +184,9 @@ carries, so fan-out can scale to it. Produced by the Planning front-end, which i
 the only part of the system that knows how much uncertainty it removed. Its
 absence is why model tuning alone could not control cost.
 
-On a ticket it is a single `settled:` block in the description. Whoever
-changes the dimension state — triage, the closer of a Decision ticket, or a
-Halt that finds a dimension was never settled — edits that block in place and
-posts a comment saying what changed and why. The comment carries no block of
-its own, so there is one record to read. A change may narrow as well as widen.
-Each Dimension the block settles beyond `problem` cites the recorded decision
-that closed it. See
-[ADR-0008](docs/adr/0008-the-settled-block-has-one-home.md).
+On a ticket it is a single `settled:` block in the ticket's description. That
+block is the one record of the ticket's Dimension state. See
+[ADR-0010](docs/adr/0010-the-settled-block-has-one-home.md).
 
 ## Harness
 
@@ -254,14 +249,12 @@ in `docs/agents/triage-labels.md`.
 
 ## Category role
 
-The kind of work a ticket is: `bug` or `enhancement`, exactly one per ticket.
-Only triage acts on it: a `bug` is reproduced, and a rejected `enhancement` is
-recorded in `.out-of-scope/`. Each repo maps the roles in
-`docs/agents/triage-labels.md`, written as a label or an issue type, with
-aliases that also read as the role (`feature` and `improvement` as
-`enhancement`). A tracker value that maps to no role, such as `documentation`,
-is an extra label, not a category. An issue type is one way to write a
-Category role, not the role itself.
+The kind of work a ticket is: `bug` or `enhancement`, exactly one per triaged
+ticket. Each repo maps the roles in `docs/agents/triage-labels.md`, written as
+a label or an issue type. An issue type is one way to write a Category role,
+not the role itself. A tracker value that maps to no role, such as
+`documentation`, is an extra label, not a category. See
+[ADR-0009](docs/adr/0009-category-roles-are-declared-per-repo.md).
 
 ## Halt
 

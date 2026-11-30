@@ -45,8 +45,9 @@ uses it only when the description has none.
 
 **5. A Halt that finds a Dimension was never settled narrows the block.** When
 an unattended ticket run halts because a Dimension was not actually settled,
-it moves that Dimension back to `open` under rule 3. The two causes are an
-unsettled One-way door and a collision with a live ADR. A Halt for any other
+it moves that Dimension back to `open` under rule 3. The three causes are an
+unsettled One-way door, a collision with a live ADR, and a wrong problem
+statement (rule 6). A Halt for any other
 reason, such as a ticket too big for one session, leaves the block alone.
 
 **6. Builders don't recategorize.** A `ph-build` run that finds the ticket's

@@ -244,7 +244,7 @@ You can also run `/ph-plan:to-spec` or `/ph-plan:to-tickets` yourself.
 | What it writes | One spec: a settled block, then Problem Statement, Solution, User Stories, Implementation Decisions, Testing Decisions, Out of Scope, and Further Notes. | A set of tracer-bullet tickets. Each is a narrow slice that works end to end and that you can verify on its own. Each names the tickets that block it. |
 | What it asks you | No new questions about the plan. It writes up what the session decided. It asks only whether the places it plans to test the work are the ones you expect. | Whether the breakdown is right: too coarse or too fine, whether the blocking links are correct, and whether to merge or split any tickets. It asks again until you approve. |
 | Settled block | One block at the top, listing only what the session closed. | One block on each ticket, because an agent picks up one ticket, not the whole plan. When `verification` is settled, the method goes on every ticket, below the acceptance criteria. |
-| Where it goes | Where your `issue-tracker.md` says specs live. That file also says whether a spec gets the `ready-for-agent` label. | Where your `issue-tracker.md` says tickets live, created blockers first and connected with your tracker's blocking links. Each ticket is marked `ready-for-agent`. |
+| Where it goes | Where your `issue-tracker.md` says specs live. A spec carries no triage label; the tickets cut from it do. | Where your `issue-tracker.md` says tickets live, created blockers first and connected with your tracker's blocking links. Each ticket is marked `ready-for-agent`. |
 
 Both skills read `docs/agents/issue-tracker.md` to find where things go and how
 your tracker records them. Setup wrote that file from the template for your
