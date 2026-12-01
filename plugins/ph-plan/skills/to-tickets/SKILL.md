@@ -59,13 +59,15 @@ Iterate until the user approves the breakdown.
 Publish the approved tickets. **How** depends on the tracker `/setup-ph-plan` configured — the tickets are the same either way, only the shape of the blocking edges changes:
 
 - **Local files** → write one file per ticket under `.scratch/<feature-slug>/issues/<NN>-<slug>.md`, numbered from `01` in dependency order (blockers first). Each file's "Blocked by" lists the numbers/titles it depends on. Use the per-ticket file template below — one ticket per file, never a single combined file.
-- **A real issue tracker (GitHub, Linear, …)** → publish one issue per ticket in dependency order (blockers first) so each ticket's blocking edges can reference real identifiers. Use the platform's native blocking relationship where it has one; otherwise set each ticket's "Blocked by" to the blocking issues. If the source was an existing issue, make each ticket a sub-issue of it (the tracker doc's sub-issue operation). Apply the `ready-for-agent` triage label unless instructed otherwise — the tickets are agent-grabbable by construction.
+- **A real issue tracker (GitHub, Linear, …)** → publish one issue per ticket in dependency order (blockers first) so each ticket's blocking edges can reference real identifiers. Use the platform's native blocking relationship where it has one; otherwise set each ticket's "Blocked by" to the blocking issues. If the source was an existing issue, make each ticket a sub-issue of it (the tracker doc's sub-issue operation). Apply the `ready-for-agent` triage label unless instructed otherwise — the tickets are agent-grabbable by construction. Apply each ticket's Category role at creation, written the way the mapping's Category roles table says: `enhancement` for new behavior, `bug` for a slice that fixes broken behavior. Where categories are issue types, create every ticket as the tracker doc's ticket issue type, which is `enhancement`; don't set a different type.
 
 Work the **frontier**: any ticket whose blockers are all done. For a purely linear chain that means top to bottom.
 
-Every ticket carries its own `settled:` block naming which of the four dimensions are closed for *that ticket* — `problem`, `shape`, `approach`, `verification`. Tickets in one set often differ: the slice you argued through in detail may be settled on `shape` while its neighbour is not. An agent picks up one ticket, not the plan, so the block has to travel on each one rather than only on the spec. Where `define-done` settled `verification`, its methodology travels the same way: write it onto every ticket, below the acceptance criteria.
+Every ticket carries its own `settled:` block naming which of the four dimensions are closed for *that ticket* — `problem`, `shape`, `approach`, `verification`. Tickets in one set often differ: the slice you argued through in detail may be settled on `shape` while its neighbor is not. An agent picks up one ticket, not the plan, so the block has to travel on each one rather than only on the spec. Where `define-done` settled `verification`, its methodology travels the same way: write it onto every ticket, below the acceptance criteria.
 
-Where a dimension is open because a decision ticket will close it, make that decision ticket a blocker of the ticket waiting on it. Whoever closes it updates the blocked tickets' `settled:` blocks — see the `close-or-block-the-dimension` principle.
+Where a dimension is open because a decision ticket will close it, make that decision ticket a blocker of the ticket waiting on it. Whoever closes it edits the `settled:` block in each blocked ticket's description in place, and posts a comment there saying which dimension moved and what decided it — see the `close-or-block-the-dimension` principle.
+
+Each ticket carries exactly one block, near the top of its description. Never post a block in a comment. If a description cannot be edited, change nothing on that ticket and tell the human.
 
 Do NOT close or modify any parent issue.
 
@@ -78,6 +80,8 @@ Do NOT close or modify any parent issue.
 **Blocked by:** the numbers/titles of the tickets that gate this one, or "None — can start immediately".
 
 **Status:** ready-for-agent
+
+**Category:** enhancement
 
 ```yaml
 settled: [problem, shape, approach]

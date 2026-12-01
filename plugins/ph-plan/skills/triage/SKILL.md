@@ -24,8 +24,14 @@ Every comment or issue posted to the issue tracker during triage **must** start 
 
 Two **category** roles:
 
-- `bug` — something is broken
-- `enhancement` — new feature or improvement
+- **bug**: something is broken
+- **enhancement**: new feature or improvement
+
+Write a category the way the mapping's Category roles table says: a label or an issue type, under whatever name the table gives. A value in its "Also read as" column reads as that role; never write one. A tracker value that maps to no role, such as `documentation`, is an extra label. Leave it alone, and don't count it as the category.
+
+To recategorize, edit the label or the issue type field in place. Never move or recreate the ticket. If the tracker rejects the edit (on Jira, an incompatible workflow or field configuration between the two types), leave the ticket as it is, flag the mismatch to the maintainer in your triage comment, and carry on. Never fill a custom field.
+
+For a PR, where categories are written as issue types, the PR has no type to set. Its category is the brief's `**Category:**` line, and that line counts as its one category role.
 
 Five **state** roles:
 
@@ -39,7 +45,7 @@ For a PR, the same states read against the attached code: `ready-for-agent` mean
 
 Every triaged issue should carry exactly one category role and one state role. If state roles conflict, flag it and ask the maintainer before doing anything else.
 
-These are canonical role names — the actual label strings used in the issue tracker may differ. The mapping should have been provided to you. If not, tell the user to run `/setup-ph-plan`.
+These are canonical role names. The label strings and issue types in the tracker may differ. The mapping should have been provided to you. If not, tell the user to run `/setup-ph-plan`. If the mapping has no Category roles table, ask the maintainer how this tracker records a category before writing one.
 
 State transitions: an unlabeled issue normally goes to `needs-triage` first; from there it moves to `needs-info`, `ready-for-agent`, `ready-for-human`, or `wontfix`. `needs-info` returns to `needs-triage` once the reporter replies. The maintainer can override at any time — flag transitions that look unusual and ask before proceeding.
 
@@ -75,7 +81,7 @@ Show counts and a one-line summary per item. Let the maintainer pick.
 4. **Grill (if needed).** If the request needs fleshing out, call the Skill tool twice, for `grilling` and `domain-modeling`, and grill it into shape a round of questions at a time, sharpening domain terms and updating `CONTEXT.md`/ADRs inline as decisions land.
 
 5. **Apply the outcome:**
-   - `ready-for-agent` — post an agent brief comment ([references/AGENT-BRIEF.md](references/AGENT-BRIEF.md)).
+   - `ready-for-agent` — post an agent brief comment ([references/AGENT-BRIEF.md](references/AGENT-BRIEF.md)), and write the settled block into the description ([The settled block](#the-settled-block)).
    - `ready-for-human` — same structure as an agent brief, but note why it can't be delegated (judgment calls, external access, design decisions, manual testing).
    - `needs-info` — post triage notes (template below).
    - `wontfix` — close, with the comment depending on *why*:
@@ -106,14 +112,26 @@ If the maintainer says "move #42 to ready-for-agent", trust them and apply the r
 
 Capture everything resolved during grilling under "established so far" so the work isn't lost. Questions must be specific and actionable, not "please provide more info".
 
-When an issue reaches `ready-for-agent`, its **`problem` dimension is settled** — that is what triage exists to establish, and the notes above are the evidence. Write the block onto the issue so whatever builds it knows:
+## The settled block
+
+When an issue reaches `ready-for-agent`, write its `settled:` block.
+
+**Settle what the record proves, not what the ticket's size suggests.**
+
+- `problem` is settled at `ready-for-agent`. Establishing what is wrong and why it matters is what triage exists to do.
+- `shape` or `approach` is settled only when the triage record holds the decision that closed it: a maintainer choice recorded during the grilling step, or acceptance criteria in the brief that pin the structure or the build path. Under the block, write one line for each such dimension that cites that decision. With no decision to cite, the dimension stays open.
+- `verification` is never settled by triage. When `problem`, `shape`, and `approach` are all settled, call the Skill tool with `define-done` in the same session. It settles `verification` and writes the methodology onto the issue.
 
 ```yaml
-settled: [problem]
-open: [shape, approach, verification]
+settled: [problem, shape]
+open: [approach, verification]
 ```
 
-Do not claim more than triage actually closed. Establishing *what* is wrong and why it matters says nothing about what shape the fix takes. An issue that goes on to `to-spec` or `to-tickets` gets its block widened there.
+- shape: one `RetryPolicy` per queue, not per job (maintainer, grilling Q3, 2026-11-12).
+
+**The block lives in the description, once.** Put it near the top of the issue's description and edit it in place. Never post a block in a comment. Each time you change a dimension's state, also post a comment that says what changed and why, citing the decision, for example `shape: open → settled (grilling Q3)`. That comment carries no YAML block. If you cannot edit the description, change nothing, tell the maintainer, and carry on with the rest of triage.
+
+An issue that goes on to `to-spec` or `to-tickets` gets its block widened there, under the same rule.
 
 ## Resuming a previous session
 

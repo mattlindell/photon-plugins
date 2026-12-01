@@ -67,7 +67,8 @@ The gift message fits in one session, and the questions are easy to list, so
 
 - **Work that already exists as a ticket or a pull request** goes to
   `/ph-plan:triage`. Triage checks the ticket and grills it into shape if it needs that. When a ticket
-  reaches `ready-for-agent` through triage, its `problem` dimension is settled.
+  reaches `ready-for-agent` through triage, its `problem` dimension is settled,
+  and so is any `shape` or `approach` decision that triage recorded.
 - **Work that already has a spec with a settled block** goes to `ph-build`
   through `/ph-build:dispatch`.
 - **A question about existing code** goes to `ph-build:how`, or to
@@ -175,8 +176,9 @@ closes: approach
 ```
 ````
 
-Whoever resolves the ticket also updates the tickets it blocks. They move
-`approach` to `settled` on each one and record what was decided.
+Whoever resolves the ticket also updates the tickets it blocks. They edit the
+settled block in each one's description, moving `approach` to `settled`, and
+post a comment there that records what was decided.
 
 ### Agree on the words
 
@@ -242,7 +244,7 @@ You can also run `/ph-plan:to-spec` or `/ph-plan:to-tickets` yourself.
 | What it writes | One spec: a settled block, then Problem Statement, Solution, User Stories, Implementation Decisions, Testing Decisions, Out of Scope, and Further Notes. | A set of tracer-bullet tickets. Each is a narrow slice that works end to end and that you can verify on its own. Each names the tickets that block it. |
 | What it asks you | No new questions about the plan. It writes up what the session decided. It asks only whether the places it plans to test the work are the ones you expect. | Whether the breakdown is right: too coarse or too fine, whether the blocking links are correct, and whether to merge or split any tickets. It asks again until you approve. |
 | Settled block | One block at the top, listing only what the session closed. | One block on each ticket, because an agent picks up one ticket, not the whole plan. When `verification` is settled, the method goes on every ticket, below the acceptance criteria. |
-| Where it goes | Where your `issue-tracker.md` says specs live. That file also says whether a spec gets the `ready-for-agent` label. | Where your `issue-tracker.md` says tickets live, created blockers first and connected with your tracker's blocking links. Each ticket is marked `ready-for-agent`. |
+| Where it goes | Where your `issue-tracker.md` says specs live. A spec carries no triage label; the tickets cut from it do. | Where your `issue-tracker.md` says tickets live, created blockers first and connected with your tracker's blocking links. Each ticket is marked `ready-for-agent`. |
 
 Both skills read `docs/agents/issue-tracker.md` to find where things go and how
 your tracker records them. Setup wrote that file from the template for your
@@ -263,8 +265,9 @@ settled: [problem, shape, verification]
 open: [approach]
 ```
 
-The block stays that way until SF-53 closes. Then whoever closes SF-53 moves
-`approach` to `settled` on SF-54.
+The block stays that way until SF-53 closes. Then whoever closes SF-53 edits
+the block in SF-54's description to move `approach` to `settled`, and posts a
+comment on SF-54 that says so and cites SF-53.
 
 ## Step 5. Hand it to ph-build
 

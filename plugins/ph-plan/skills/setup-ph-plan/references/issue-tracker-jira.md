@@ -8,7 +8,7 @@ Use whatever access to Jira the runner already has for every operation below, an
 
 - **Site:** `<SITE>`
 - **Jira project:** `<PROJECT_KEY>`
-- **Ticket issue type:** `<ISSUE_TYPE>`
+- **Ticket issue type:** `<ISSUE_TYPE>`. When `triage-labels.md` writes categories as issue types, `enhancement` must be `<ISSUE_TYPE>`, so every ticket created here is an `enhancement`.
 - **Effort issue type:** `<EFFORT_TYPE>`, the type one level above `<ISSUE_TYPE>` in the project's hierarchy
 
 ## Efforts
@@ -22,7 +22,7 @@ Title artifacts by kind so people and agents can find them: `Spec: <name>`, `Map
 ## Jira conventions
 
 - Every ticket is a `<ISSUE_TYPE>` issue whose parent is the effort.
-- Fields skills use: `summary`, `description` (Markdown), and `labels`. Triage state is in `triage-labels.md`.
+- Fields skills use: `summary`, `description` (Markdown), `labels`, and the issue type when categories are written as issue types. Triage state and categories are in `triage-labels.md`.
 - **Create:** an issue in `<PROJECT_KEY>` with type `<ISSUE_TYPE>` and the effort as its parent.
 - **Sub-issue of another ticket:** keep the effort as the parent, and write `Part of <PROJECT_KEY>-<n>` as the first line of the description.
 - **Read:** the ticket by key, then its comments. The comments often carry the constraints that matter.

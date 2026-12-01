@@ -36,6 +36,10 @@ The agent needs to know when it's done. Every agent brief must have concrete, te
 
 State what is out of scope. This prevents the agent from gold-plating or making assumptions about adjacent features.
 
+### No settled block in the brief
+
+The brief carries no `settled:` block. The block lives once, near the top of the issue's description, and triage edits it there (see "The settled block" in `SKILL.md`). The brief is still evidence for it: when its acceptance criteria pin the structure or the build path, the justification line under the block may cite them to settle `shape` or `approach`. Criteria that only say what must be true settle neither.
+
 ## Template
 
 ```markdown

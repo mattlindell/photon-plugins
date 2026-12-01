@@ -15,7 +15,7 @@ The issue tracker and triage label vocabulary should have been provided to you. 
 
 Check with the user that these seams match their expectations.
 
-3. Write the spec using the template below, then publish it to the project issue tracker. Apply the `ready-for-agent` triage label - no need for additional triage.
+3. Write the spec using the template below, then publish it to the project issue tracker. Apply no triage roles: a spec carries neither a state nor a category. Its `settled:` block shows whether it is ready.
 
 The spec opens with a `settled:` block naming which of the four dimensions this spec actually closed — `problem`, `shape`, `approach`, `verification`. Be honest about it. This is what tells whoever builds the work how much thinking is left, and overstating it means they skip a question nobody answered. A dimension left open should have a decision ticket that closes it; see the `close-or-block-the-dimension` principle.
 
