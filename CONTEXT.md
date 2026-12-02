@@ -29,6 +29,15 @@ splitting the marketplace: one plugin per hat. A hat is a *who*, not a *when* â€
 splitting the same person's work into sequential phases produces two plugins that
 are always installed together, which fails the definition of Plugin.
 
+## Operator
+
+The hat worn by someone changing live systems directly: cloud accounts, DNS and
+CDN, TLS, mail delivery, hosting, and servers. Distinct from the developer hat,
+which changes code in a repo that something else later deploys. The same person
+often wears both, but the install decision is separate. Infrastructure-as-code
+sits on the seam between the two hats. Administering SaaS tenants, such as an
+Office 365 or Atlassian org, is not part of this hat yet.
+
 ## Skill cluster
 
 A set of skills that point at each other â€” preconditions, hand-offs, shared
@@ -383,7 +392,10 @@ wait in the map's "Not yet specified" section until an answer makes them sharp.
 
 A decision whose cost to undo is real: a schema change or data migration, a
 public API or anything external consumers depend on, anything that deletes or
-irreversibly rewrites data, and auth, billing, or security boundaries. Every
+irreversibly rewrites data, and auth, billing, or security boundaries. On live
+systems the list grows: deleting a resource, a DNS or mail-routing cutover,
+rotating or revoking a credential, and any change whose effect is cached
+somewhere the operator cannot purge. Every
 other decision is a two-way door, cheaper to correct on review than to plan
 for. At a one-way door the Rigor signal leaves open, `ph-build` stops instead
 of building.
@@ -432,6 +444,23 @@ step order in a model, every input up to a bound) with a model checker, prover,
 or code-level verifier. It records the code it covers and the commit at which
 that coverage was last confirmed. It is named for the area it guards, never
 `verify`, so it cannot collide with a Verification skill.
+
+## Environment
+
+One concrete set of live systems an Operator works on under a single set of
+conventions: a client's hosting platform, an agency's AWS organization, a fleet
+of servers. Two environments can run the same products and still need
+different procedures, so a procedure is written for an environment, never for a
+product.
+
+## Runbook skill
+
+A skill that `ph-ops` writes for one Environment and keeps current. It is not
+part of the plugin. It standardizes how work on that environment is done, such
+as a DNS cutover for that client. Like a Verification skill, it is generated
+and maintained, never shipped, because the details of each environment differ.
+Some of its procedures may run without a human. Which ones qualify is still an
+open question.
 
 ## Scratch and Record
 
