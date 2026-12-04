@@ -150,6 +150,8 @@ checkable; report the work complete only when all of them hold:
 - The **code-review** skill has run, and neither axis returned
   `CHANGES REQUIRED`: every blocking finding is fixed. Non-blocking notes may
   stand as they are, with no fix and no justification required.
+- Every declared pre-PR check ran, or the PR's `## Verification` names why it
+  could not, per **Opening a PR**.
 - The work is committed and the PR is open.
 
 ## Edge cases
