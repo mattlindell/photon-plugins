@@ -296,6 +296,15 @@ tracker already does it. A repo without the section falls back to In Progress
 for a Claim and To Do for a claimed ticket's Halt, and gets no other status
 moves.
 
+## Pre-PR check
+
+A check the environment, not the plugin, asks an agent to run on its branch
+before it opens a PR, such as a vendor's review CLI. The environment declares
+each one in a `Pre-PR checks` section of the instructions it loads, with the
+repos it applies to. `ph-build` defines only the step that reads that section,
+so a check that needs a local install or an org's paid plan stays out of the
+plugin. A check that cannot run is reported, never a Halt or a Stall.
+
 ## Middle-up planning
 
 Planning that starts from ideas and works toward a gestalt — deciding what the

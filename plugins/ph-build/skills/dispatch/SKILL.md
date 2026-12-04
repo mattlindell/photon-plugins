@@ -123,6 +123,7 @@ Conditional on the gate above. None of these is unconditional.
 - **Any code** → name the data shape first (**principle-model-the-domain**).
 - **Any prose surface, including your reply** → `ph-lib:unslop`. Docs, RFCs, PR descriptions, commit messages also take `ph-lib:technical-writing`.
 - **Before commit** → the **deslop** skill. **Before review** → **no-comments**.
+- **Before opening a PR** → the environment's `Pre-PR checks`, per **Opening a PR**.
 - **Running a benchmark, or reporting a speedup or regression you measured** → the **benchmark-checklist** skill before you report or act on the number.
 - **Shipping UI or CLI** → drive the real surface. For bug fixes, reproduce it yourself first.
 - **Any PR-status request** → the **Babysit** playbook, not the `babysit` skill.
