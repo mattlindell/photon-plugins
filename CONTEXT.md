@@ -35,8 +35,24 @@ The hat worn by someone changing live systems directly: cloud accounts, DNS and
 CDN, TLS, mail delivery, hosting, and servers. Distinct from the developer hat,
 which changes code in a repo that something else later deploys. The same person
 often wears both, but the install decision is separate. Infrastructure-as-code
-sits on the seam between the two hats. Administering SaaS tenants, such as an
-Office 365 or Atlassian org, is not part of this hat yet.
+sits on the seam between the two hats. A SaaS tenant, such as a Microsoft 365
+org, is a live system too, and an Operator may treat it as an Environment.
+
+## Provider package
+
+An MCP server, plugin, or skill set, usually published by the service's own
+vendor, that gives an agent reach into one service. `ph-ops` recommends provider
+packages and records which one each Environment uses. It never bundles or
+requires one, so a user turns on only the reach they need. Distinct from a
+method skill, which teaches how to change a kind of live system safely whatever
+the provider.
+
+## Method skill
+
+A shipped `ph-ops` skill that teaches how to change one kind of live system
+safely, such as a DNS cutover or a staged DMARC policy, whatever provider holds
+it. It carries the method and none of an Environment's facts. A Runbook skill
+applies method skills to one environment.
 
 ## Skill cluster
 
@@ -459,8 +475,29 @@ A skill that `ph-ops` writes for one Environment and keeps current. It is not
 part of the plugin. It standardizes how work on that environment is done, such
 as a DNS cutover for that client. Like a Verification skill, it is generated
 and maintained, never shipped, because the details of each environment differ.
-Some of its procedures may run without a human. Which ones qualify is still an
-open question.
+For each task type it states a trigger, a procedure, and the Escalations that
+hand work back to the human. It records each environment fact with the read-only
+probe that re-derives it, and applies Method skills by name without restating
+them. It lives in a consumer-owned ops repo where one exists, otherwise at user
+level. Some of its procedures may run without a human. Which ones qualify is
+still an open question.
+
+## Escalation
+
+A numbered point in a Runbook skill task where the work returns to the human.
+It has one of four types: **verify** (confirm an observed result), **review**
+(accept a plan or diff before a write), **input** (supply a value only the human
+has), or **act** (perform the step yourself, through a wizard). Escalations are
+where any gate on running a procedure unattended attaches.
+
+## Confirmation record
+
+The point a Runbook skill was last confirmed to describe its Environment: a
+timestamp, a digest of every probe's output, the Provider package and Method
+skill versions in force, and the runbook's commit when it lives in git. It is
+the live-system counterpart of a Formal verification skill's sync commit.
+Maintenance reruns the probes against it. A difference that no run log explains
+is drift, which is escalated rather than absorbed.
 
 ## Scratch and Record
 
