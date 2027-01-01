@@ -54,8 +54,12 @@ ticket's work:
 - **An ADR that declares it supersedes an existing one.** Also set the old ADR's
   status to `superseded by ADR-<new number>`. The old ADR is no longer live, so
   a ticket that contradicts it does not halt.
-- **A term already there with different text.** Keep the existing entry, and
-  flag the difference in the PR's `## Verification`, quoting both texts.
+- **A term marked `(replaces **<old term>**)`.** Put the new entry where the old
+  term's entry is, and remove the old one. If the old term isn't there, add the
+  new entry and say so in the PR's `## Verification`.
+- **An unmarked term already there with different text.** Keep the existing
+  entry, and flag the difference in the PR's `## Verification`, quoting both
+  texts.
 
 An entry or a ticket that contradicts a live ADR without declaring that it
 supersedes it is still a Halt.

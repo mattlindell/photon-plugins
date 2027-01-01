@@ -65,6 +65,14 @@ An Order accepted while at least one of its items is out of stock.
 _Avoid_: Preorder, pending order
 ```
 
+`CONTEXT.md`: **Shipment** (replaces **Delivery**)
+
+```markdown
+**Shipment**:
+One parcel sent to a Customer. An Order may have several.
+_Avoid_: Delivery, package
+```
+
 `docs/adr/NNNN-accept-backorders.md`: new ADR
 
 ```markdown
@@ -74,7 +82,11 @@ _Avoid_: Preorder, pending order
 ```
 ````
 
-Write a glossary entry in the format its `CONTEXT.md` already uses. Leave an ADR's number as a literal `NNNN`, in its filename and in any link to it. `ph-build` assigns the number when it applies the ADR.
+Write a glossary entry in the format its `CONTEXT.md` already uses.
+
+To change a term the glossary already has, mark the entry `**<new term>** (replaces **<old term>**)` and give only the new text. Use the same name twice when the wording changes and the name doesn't. Without the marker, `ph-build` treats the difference as a conflict and keeps the existing entry.
+
+Leave an ADR's number as a literal `NNNN`, in its filename and in any link to it. `ph-build` assigns the number when it applies the ADR.
 
 A ticket closed without being built takes its entries with it. When the session ends with pending edits for live work and no brief, spec, or ticket to carry them, show the user the list and offer to write it inline.
 

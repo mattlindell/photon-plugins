@@ -370,7 +370,8 @@ with the open question named.
 A spec or ticket may have a `## Domain changes` section. It holds edits to
 `CONTEXT.md` or the ADRs that planning agreed on. `ph-build` applies them in its
 pull request before it checks the ticket against the ADRs, so a new ADR that
-says it supersedes an old one doesn't stop the build.
+says it supersedes an old one doesn't stop the build. An entry marked
+`(replaces **<old term>**)` changes a term that the glossary already has.
 
 A builder that finds the wrong category on a ticket, such as a bug that is
 really an improvement, doesn't stop. It builds the ticket if the work is still
