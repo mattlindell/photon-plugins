@@ -276,6 +276,14 @@ its own Stall also comments once and notifies. A reaped Claim reaches the same
 state. A human clears it by removing `agent-stalled` and rerunning the ticket,
 or by moving it back to To Do for the Foreman to claim again.
 
+## Run summary
+
+The one comment a `dispatch` run leaves on its ticket when it is completely
+done: the outcome, a link to the PR if there is one, and whatever the PR does
+not say. A Halt's or Stall's comment is that run's Run summary. It records that
+the run ended, not that the work shipped. A run that pauses, or still has a
+watcher or subagent live, is not done and leaves none.
+
 ## Reconcile
 
 The first step of every Foreman run. It reads each live Claim from the tracker

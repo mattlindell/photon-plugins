@@ -284,6 +284,15 @@ only with the full current brief and head revision.
 
 ## 8. Writing the reply
 
+When the run worked on a known ticket and is completely done, the top-level
+agent posts one Run summary comment on the ticket before writing the reply, per
+[references/RUN-SUMMARY.md](references/RUN-SUMMARY.md). A run is completely done
+only when the playbook has finished and no subagents, watchers, loops, or
+background commands remain live. Skip this for a successful run when
+`docs/agents/issue-tracker.md` turns `## Run summary` off, and never post a
+second comment after a Halt or Stall. Link the posted comment in the reply; if
+posting fails, say so and include the comment text.
+
 Your reply is a prose surface: `ph-lib:unslop` applies. Lead with the outcome.
 Name what you verified and how. Say plainly what you did not do and why. Do not
 narrate the process when the result is what matters.

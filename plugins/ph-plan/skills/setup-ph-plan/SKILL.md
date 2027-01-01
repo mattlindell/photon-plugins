@@ -102,6 +102,8 @@ Offer **multi-context** — a root `CONTEXT-MAP.md` pointing to per-context `CON
 
 Leave every row's assignee as is unless the user asks for a change; the assignee belongs to the human. Write the finished table into the seed's `## Work item lifecycle` section, keeping the prose after it.
 
+Do not add a question about Run summaries. Successful `ph-build` runs post a Run summary comment on their ticket by default. A repo can turn them off later by adding a `## Run summary` section saying `Off` to `docs/agents/issue-tracker.md`. Halt and Stall comments still post.
+
 ### 3. Confirm and edit
 
 Show the user a draft of:
@@ -161,4 +163,4 @@ For "other" issue trackers, write `docs/agents/issue-tracker.md` from scratch us
 
 ### 5. Done
 
-Tell the user the setup is complete and which engineering skills will now read from these files. Mention they can edit `docs/agents/*.md` directly later — re-running this skill is only necessary if they want to switch issue trackers or restart from scratch.
+Tell the user the setup is complete and which engineering skills will now read from these files. Mention that `ph-build` posts a Run summary comment on a ticket when a run finishes by default, and that they can turn it off for successful runs by adding a `## Run summary` section saying `Off` to `docs/agents/issue-tracker.md`. Halt and Stall comments still post. Mention they can edit `docs/agents/*.md` directly later — re-running this skill is only necessary if they want to switch issue trackers or restart from scratch.

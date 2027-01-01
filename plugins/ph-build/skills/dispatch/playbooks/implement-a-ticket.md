@@ -27,7 +27,9 @@ playbook it picks to the end.
    **Refactoring**. Name the one you picked and why. A wrong Category role,
    such as a `bug` that is really an `enhancement`, is not yours to fix: build it
    anyway while the work is still settled, and note the recategorization in
-   the PR body and in a ticket comment for triage. If the problem statement
+   the PR body and in the Run summary comment per
+   [`../references/RUN-SUMMARY.md`](../references/RUN-SUMMARY.md), not as a
+   separate comment. If the problem statement
    itself is wrong, halt and narrow `problem` per
    [Halt or Stall](#halt-or-stall).
 6. **Hand off.** Open the todolist with that playbook's steps and run it. It
@@ -119,8 +121,9 @@ still applies.
      `agent-stalled` while the run was still going counts too.
   2. Apply the `review requested` row.
 
-  Post no comment: the ticket key in the branch name or the PR's `## Why` links
-  the PR.
+  The ticket key in the branch name or the PR's `## Why` links the PR. Post the
+  Run summary comment only when the whole run is completely done, per
+  [`../references/RUN-SUMMARY.md`](../references/RUN-SUMMARY.md).
 - **`PR merged`.** Happens after the run ends. The run writes nothing for it.
 
 ### Halt or Stall
@@ -148,9 +151,12 @@ succeed, it is a Stall. Otherwise it is a Halt. When you cannot tell, halt.**
    ticket's description, editing it in place. A Halt for any other reason,
    such as a ticket too big for one session, leaves the block alone. If the
    description cannot be edited, leave the block and say so in the comment.
-5. Post one comment that names the blocker. When step 4 narrowed the block,
-   the comment also says what changed and why, for example
-   `shape: settled → open (collides with ADR-0003)`. It carries no YAML block.
+5. Post one comment that names the blocker. This comment is the run's Run
+   summary per [`../references/RUN-SUMMARY.md`](../references/RUN-SUMMARY.md),
+   so post no second comment and include partial work lines when useful. When
+   step 4 narrowed the block, the comment also says what changed and why, for
+   example `shape: settled → open (collides with ADR-0003)`. It carries no YAML
+   block.
 6. Notify.
 
 **Stall** leaves the ticket ready for a rerun once a human fixes the
@@ -160,7 +166,10 @@ environment:
    there is none.
 2. Keep `ready-for-agent`, the Ticket status, and the assignee. Apply no
    lifecycle row.
-3. Post one comment that names what broke and what fixes it.
+3. Post one comment that names what broke and what fixes it. This comment is
+   the run's Run summary per
+   [`../references/RUN-SUMMARY.md`](../references/RUN-SUMMARY.md), so post no
+   second comment and include partial work lines when useful.
 4. Notify.
 
 When the broken thing is the tracker itself, such as lapsed tracker auth, its
@@ -184,6 +193,10 @@ checkable; report the work complete only when all of them hold:
 - Every declared pre-PR check ran, or the PR's `## Verification` names why it
   could not, per **Opening a PR**.
 - The work is committed and the PR is open.
+- The Run summary comment is posted on the ticket after all other work is done,
+  unless `## Run summary` is turned off in `docs/agents/issue-tracker.md` or
+  posting failed and the final reply reports the failure with its text, per
+  [`../references/RUN-SUMMARY.md`](../references/RUN-SUMMARY.md).
 
 ## Edge cases
 
