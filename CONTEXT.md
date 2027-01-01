@@ -442,13 +442,45 @@ or code-level verifier. It records the code it covers and the commit at which
 that coverage was last confirmed. It is named for the area it guards, never
 `verify`, so it cannot collide with a Verification skill.
 
-## Scratch and Record
+## Scratch, Record, and Published
 
-Where a skill's generated artifact lives. **Scratch** is the default: under
-`.audit/` in the working repo, kept out of git by an `.audit/.gitignore`
-containing `*` that the first write creates. The name is historical; `.audit/`
-holds any generated artifact, not only audit trails. A **Record** is a scratch
-artifact promoted, by copy, into a purpose-named folder under `docs/` and
-committed, because a reviewer needs it to trust a result or it proves something
-worth keeping. Never `git add -f` a scratch file. First used by
+Where a skill's generated artifact lives. **Scratch** is the default and always
+the first write: under `.audit/` in the working repo, kept out of git by an
+`.audit/.gitignore` containing `*` that the first write creates. The name is
+historical; `.audit/` holds any generated artifact, not only audit trails. A
+**Record** is a scratch artifact promoted, by copy, into a purpose-named folder
+under `docs/` and committed, because a reviewer needs it to trust a result or it
+proves something worth keeping. Never `git add -f` a scratch file. First used by
 `show-me-your-work` (`docs/decision-trails/`), then by `sitrep`.
+
+**Published** is a scratch artifact promoted, by copy, onto a pull request as a
+PR artifact, tied to the commit it describes and outside git. A reviewer opens
+it from the PR instead of the repo. An artifact can be Recorded and Published at
+once; neither replaces the scratch copy.
+_Avoid_: "artifact" alone for the PR-attached copy; say Published, or PR artifact.
+
+## Report style
+
+How every HTML report a skill generates looks: one shared visual design, owned
+by the Library plugin, that each report-producing skill points at. It governs
+appearance only, never what a report contains. A report without it still works;
+it just looks like its own.
+_Avoid_: theme, template (a template is one report's structure)
+
+## Visual diff
+
+A report showing a front-end change as captures of the same screens, after the
+change and at each Baseline, at the viewports that matter, for a reviewer who
+will not run the app. It is handed its captures, by a Verification skill or a
+person, and never boots the app itself. Its structure is its own; its look comes
+from the Report style.
+_Avoid_: screenshot diff, visual regression (that is a pass/fail pixel check, as
+in the visual-parity playbook)
+
+## Baseline
+
+A version of the screens a Visual diff compares the change against. The PR's
+base branch is always one. A ticket or person may name more, such as the live
+production site for work meant to match it. Each Baseline is one comparison in
+the report.
+_Avoid_: reference, before (before is only the base-branch Baseline)
