@@ -8,11 +8,11 @@ user-invocable: false
 
 The output of planning is an artifact, not an understanding. Agreement that lives only in a transcript is agreement nobody can act on.
 
-**Why:** The next agent - or you next week - has no transcript. Planning that ends in a shared feeling has moved the work rather than done it. Writing inline also catches disagreements while they are still cheap; a glossary written afterward records what you remember, not what was decided.
+**Why:** The next agent - or you next week - has no transcript. Planning that ends in a shared feeling has moved the work rather than done it. Writing as you go also catches disagreements while they are still cheap; a glossary entry worded afterward records what you remember, not what was decided.
 
 **Pattern:**
 
-- **Capture terms as they resolve.** `CONTEXT.md` gets the entry the moment the term is pinned, not at the end.
+- **Capture terms as they resolve.** Word the glossary entry the moment the term is pinned, not at the end. `domain-modeling` decides where it is written.
 - **A glossary is a glossary.** No implementation decisions in it. Those go to an ADR.
 - **ADR only when all three hold:** hard to reverse, surprising without context, the result of a real trade-off. Miss one and skip it.
 - **Every session ends in a spec, tickets, or both**, carrying a `settled:` block.

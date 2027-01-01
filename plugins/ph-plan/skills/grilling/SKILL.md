@@ -29,9 +29,9 @@ Finding *facts* is your job, never the user's. When a frontier question needs a 
 
 ## Keep the domain model current as you go
 
-Run the `domain-modeling` skill throughout, not at the end. When a term is resolved, write it to `CONTEXT.md` in that moment — challenge language that conflicts with the existing glossary, sharpen fuzzy terms into canonical ones, and offer an ADR when a decision is hard to reverse, surprising without context, and the result of a real trade-off.
+Run the `domain-modeling` skill throughout, not at the end. When a term is resolved, word its glossary entry before the next round — challenge language that conflicts with the existing glossary, sharpen fuzzy terms into canonical ones, and offer an ADR when a decision is hard to reverse, surprising without context, and the result of a real trade-off.
 
-Do not batch this up. A glossary written after the fact records what you remember; a glossary written inline records what was actually decided, and it catches the disagreements while they are still cheap to resolve.
+Do not batch this up. An entry worded after the fact records what you remember; an entry worded as the term resolves records what was actually decided, and it catches the disagreements while they are still cheap to resolve. `domain-modeling` decides where the text goes: by default, onto its pending domain changes list.
 
 ## Track the four dimensions
 
@@ -46,7 +46,7 @@ Every task carries four axes of uncertainty. Know which one each round is workin
 
 A dimension is either **settled** or **open**. There is no partial state — "mostly agreed" is open.
 
-Keep a running `settled:` block in the session and restate it each time a dimension closes. It is what `define-done` reads mid-session, and what `to-spec` or `to-tickets` writes down at the end, together with any methodology `define-done` attached.
+Keep a running `settled:` block in the session and restate it each time a dimension closes, with the pending domain changes next to it. It is what `define-done` reads mid-session, and what `to-spec` or `to-tickets` writes down at the end, together with any methodology `define-done` attached.
 
 Grilling can close any of them, and usually closes `problem`, `shape`, and `approach` on its own. `verification` is normally closed by the `define-done` skill once the other three are settled.
 
@@ -64,7 +64,7 @@ Whoever resolves that ticket, on closing it, edits the `settled:` block in each 
 
 The session is done when the frontier is empty: every branch of the design tree visited, nothing left silently assumed.
 
-**Do not act on it until the user confirms you have reached a shared understanding.** On confirmation, the outcome is a written artifact carrying the dimension state — a spec via `to-spec`, tickets via `to-tickets`, or both. Sometimes there is no spec document and the work goes straight to the tracker; that is fine, but something is always written down.
+**Do not act on it until the user confirms you have reached a shared understanding.** On confirmation, the outcome is a written artifact carrying the dimension state and any pending domain changes — a spec via `to-spec`, tickets via `to-tickets`, or both. Sometimes there is no spec document and the work goes straight to the tracker; that is fine, but something is always written down.
 
 ```yaml
 settled: [problem, shape]

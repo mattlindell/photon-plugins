@@ -40,9 +40,13 @@ State what is out of scope. This prevents the agent from gold-plating or making 
 
 The brief carries no `settled:` block. The block lives once, near the top of the issue's description, and triage edits it there (see "The settled block" in `SKILL.md`). The brief is still evidence for it: when its acceptance criteria pin the structure or the build path, the justification line under the block may cite them to settle `shape` or `approach`. Criteria that only say what must be true settle neither.
 
+### Domain changes ride in the brief
+
+When the triage session leaves pending domain changes, end the brief with a `## Domain changes` section in the format `domain-modeling` defines. Leave it out when there are none. Its entries name their target files, which the rule against file paths does not cover.
+
 ## Template
 
-```markdown
+````markdown
 ## Agent Brief
 
 **Category:** bug / enhancement
@@ -69,7 +73,15 @@ Be specific about edge cases and error conditions.
 **Out of scope:**
 - Thing that should NOT be changed or addressed in this issue
 - Adjacent feature that might seem related but is separate
+
+## Domain changes
+
+`CONTEXT.md`: where the text goes
+
+```markdown
+The exact glossary entry. Omit this section when there are no entries.
 ```
+````
 
 ## Examples
 

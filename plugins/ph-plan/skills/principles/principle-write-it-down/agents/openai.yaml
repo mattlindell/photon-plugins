@@ -1,0 +1,3 @@
+interface:
+  display_name: "Write It Down"
+  short_description: "Record every decision as an artifact"

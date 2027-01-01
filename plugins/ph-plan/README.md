@@ -58,9 +58,9 @@ binary decision and hands off.
 | Skill | Invocation | What it does |
 | --- | --- | --- |
 | `intake` | model | Entry point for work that does not exist yet. Routes to `grilling` or `scout` |
-| `grilling` | model | Relentless interview over a design tree, in rounds, until the frontier is empty. Maintains the domain model inline and ends in a spec or tickets |
+| `grilling` | model | Relentless interview over a design tree, in rounds, until the frontier is empty. Maintains the domain model as it goes and ends in a spec or tickets |
 | `scout` | model | Map an effort too big for one session as decision tickets on the tracker, resolved one at a time |
-| `domain-modeling` | model | Build and sharpen the glossary and ADRs |
+| `domain-modeling` | model | Build and sharpen the glossary and ADRs. Defers the writes to the ticket's `## Domain changes` section by default |
 | `prototype` | model | Throwaway artifact to answer a design question. Closes `approach` |
 | `research` | model | Investigate against primary sources, capture findings in the repo |
 | `improve-codebase-architecture` | user | Scan for deepening opportunities, report, grill through them |
