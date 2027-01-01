@@ -8,17 +8,20 @@ playbook it picks to the end.
 1. **Resolve the reference.** Fetch the ticket per *Read the rigor signal first*.
    A reference you have not fetched carries no rigor signal to read. Then make
    the `start` writes in [Tracker writeback](#events), before any other write.
-2. **Ground yourself in the domain.** Read `CONTEXT.md` (or the layout named in
+2. **Get onto a working branch.** Confirm you are not on the default branch. If
+   you are, branch from it, naming the branch by the precedence in
+   `docs/agents/issue-tracker.md`. A branch you inherited that already carries
+   the ticket key stays as it is.
+3. **Apply the domain changes.** When the ticket, or the spec you are building
+   from, carries a `## Domain changes` section, apply it per
+   [Domain changes](#domain-changes) before you read the ADRs.
+4. **Ground yourself in the domain.** Read `CONTEXT.md` (or the layout named in
    `docs/agents/domain.md`) so your test names and interface vocabulary use the
    project's words, and read the ADRs covering the area you are about to touch.
    **A ticket that contradicts a live ADR is a Halt**: stop per
    [Halt or Stall](#halt-or-stall) rather than building on either side of the
    collision.
-3. **Get onto a working branch.** Confirm you are not on the default branch. If
-   you are, branch from it, naming the branch by the precedence in
-   `docs/agents/issue-tracker.md`. A branch you inherited that already carries
-   the ticket key stays as it is.
-4. **Classify the work.** The `settled:` block sizes the rigor; the ticket's own
+5. **Classify the work.** The `settled:` block sizes the rigor; the ticket's own
    shape picks the playbook — new or changed behavior is **Feature**, a
    reproducible defect is **Bug fix**, structure without behavior is
    **Refactoring**. Name the one you picked and why. A wrong Category role,
@@ -27,11 +30,35 @@ playbook it picks to the end.
    the PR body and in a ticket comment for triage. If the problem statement
    itself is wrong, halt and narrow `problem` per
    [Halt or Stall](#halt-or-stall).
-5. **Hand off.** Open the todolist with that playbook's steps and run it. It
+6. **Hand off.** Open the todolist with that playbook's steps and run it. It
    ends in **Opening a PR**, and the ticket key reaches the tracker through
    either the branch name or the `## Why` section — confirm one of the two
    carries it. Once the PR is open, make the `review requested` writes in
    [Tracker writeback](#events).
+
+## Domain changes
+
+Planning leaves its edits to `CONTEXT.md`, `CONTEXT-MAP.md`, and the ADRs for
+this PR to deliver. They sit in a `## Domain changes` section of the ticket's
+description, of its agent brief comment, or of the spec. Read only the ticket
+or spec you were handed: each ticket carries its own copy of every entry it
+uses.
+
+Put each entry's exact text in the file it names, and commit it with the
+ticket's work:
+
+- **Already there, word for word.** Skip it. Another ticket's PR delivered it.
+  Compare an ADR by its text, not by its number or status.
+- **A new ADR.** Give it the next number after the highest in its directory, and
+  replace every `NNNN` that stands for it.
+- **An ADR that declares it supersedes an existing one.** Also set the old ADR's
+  status to `superseded by ADR-<new number>`. The old ADR is no longer live, so
+  a ticket that contradicts it does not halt.
+- **A term already there with different text.** Keep the existing entry, and
+  flag the difference in the PR's `## Verification`, quoting both texts.
+
+An entry or a ticket that contradicts a live ADR without declaring that it
+supersedes it is still a Halt.
 
 ## Tracker writeback
 

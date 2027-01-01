@@ -231,7 +231,10 @@ one case where stopping beats proceeding.
 **Halt rather than pick a side when the ticket contradicts a live ADR.** Name
 both the ADR and the line of the ticket that collides with it. You cannot tell
 from here whether the ticket is wrong or the ADR is stale, and building on
-either answer bakes the wrong one into the codebase.
+either answer bakes the wrong one into the codebase. First apply any
+`## Domain changes` section the ticket or spec carries, per
+[Domain changes](playbooks/implement-a-ticket.md#domain-changes), however the
+work arrived: it may supersede that ADR.
 
 **A Halt means the task is wrong; a Stall means the process broke.** Lapsed
 auth, a missing tool, or a harness failure is a Stall: rerunning the same ticket

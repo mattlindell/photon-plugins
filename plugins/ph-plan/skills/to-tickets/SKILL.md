@@ -65,6 +65,8 @@ Work the **frontier**: any ticket whose blockers are all done. For a purely line
 
 Every ticket carries its own `settled:` block naming which of the four dimensions are closed for *that ticket* — `problem`, `shape`, `approach`, `verification`. Tickets in one set often differ: the slice you argued through in detail may be settled on `shape` while its neighbor is not. An agent picks up one ticket, not the plan, so the block has to travel on each one rather than only on the spec. Where `define-done` settled `verification`, its methodology travels the same way: write it onto every ticket, below the acceptance criteria.
 
+Domain changes travel the same way. Take the entries from the session's pending domain changes list, or from the `## Domain changes` section of the spec or brief you are splitting. Copy each entry, word for word, onto every ticket that uses it, and check that every entry reached at least one ticket. The tickets own the entries from then on. A shared entry adds no blocking edge: whichever PR merges first delivers it, and the others skip it.
+
 Where a dimension is open because a decision ticket will close it, make that decision ticket a blocker of the ticket waiting on it. Whoever closes it edits the `settled:` block in each blocked ticket's description in place, and posts a comment there saying which dimension moved and what decided it — see the `close-or-block-the-dimension` principle.
 
 Each ticket carries exactly one block, near the top of its description. Never post a block in a comment. If a description cannot be edited, change nothing on that ticket and tell the human.
@@ -91,6 +93,10 @@ open: [verification]
 - [ ] Acceptance criterion 1
 - [ ] Acceptance criterion 2
 
+## Domain changes
+
+Each domain doc edit this ticket uses, in the format `domain-modeling` defines. Omit this section when there are none.
+
 </local-ticket-template>
 
 <issue-template>
@@ -113,10 +119,14 @@ The end-to-end behavior this ticket makes work, from the user's perspective — 
 - [ ] Criterion 1
 - [ ] Criterion 2
 
+## Domain changes
+
+Each domain doc edit this ticket uses, in the format `domain-modeling` defines. Omit this section when there are none.
+
 ## Blocked by
 
 - A reference to each blocking ticket, or "None — can start immediately". Omit this section when blockers were set as native edges.
 
 </issue-template>
 
-In either form, avoid specific file paths or code snippets — they go stale fast. Exception: if a prototype produced a snippet that encodes a decision more precisely than prose can (state machine, reducer, schema, type shape), inline it and note briefly that it came from a prototype. Trim to the decision-rich parts — not a working demo, just the important bits.
+In either form, avoid specific file paths or code snippets — they go stale fast. Exception: if a prototype produced a snippet that encodes a decision more precisely than prose can (state machine, reducer, schema, type shape), inline it and note briefly that it came from a prototype. Trim to the decision-rich parts — not a working demo, just the important bits. `## Domain changes` entries are exempt too: they name their file and hold exact text.

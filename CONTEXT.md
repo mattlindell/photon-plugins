@@ -373,6 +373,15 @@ in each blocked ticket's description in place, and posts a comment there saying
 which dimension was decided and with what. The comment carries no block of its
 own.
 
+## Domain change
+
+A pending edit to a repo's domain docs — `CONTEXT.md`, `CONTEXT-MAP.md`, or an
+ADR — written verbatim in a ticket's `## Domain changes` section instead of by
+the planning session. Every ticket that uses it carries its own copy; ph-build
+applies it in whichever of those tickets' PRs merges first, and the rest skip
+it. Planning writes domain docs inline only when the human opts in or the repo
+has no `CONTEXT.md` yet.
+
 ## Scout map
 
 The record of an Effort too big for one planning session, kept on the Issue

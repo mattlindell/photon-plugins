@@ -19,6 +19,8 @@ Check with the user that these seams match their expectations.
 
 The spec opens with a `settled:` block naming which of the four dimensions this spec actually closed — `problem`, `shape`, `approach`, `verification`. Be honest about it. This is what tells whoever builds the work how much thinking is left, and overstating it means they skip a question nobody answered. A dimension left open should have a decision ticket that closes it; see the `close-or-block-the-dimension` principle.
 
+When the session holds pending domain changes, carry every entry into the spec's `## Domain changes` section, word for word.
+
 <spec-template>
 
 ```yaml
@@ -74,6 +76,10 @@ The one verification methodology every ticket in this spec follows. Where `defin
 ## Out of Scope
 
 A description of the things that are out of scope for this spec.
+
+## Domain changes
+
+Each pending domain doc edit, in the format `domain-modeling` defines. Omit this section when there are none.
 
 ## Further Notes
 

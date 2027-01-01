@@ -19,12 +19,13 @@ That's it. An ADR can be a single paragraph. The value is in recording *that* a 
 Only include these when they add genuine value. Most ADRs won't need them.
 
 - **Status** frontmatter (`proposed | accepted | deprecated | superseded by ADR-NNNN`) — useful when decisions are revisited
+- **Supersedes** — a line reading `Supersedes ADR-0003.`, required when the decision replaces an existing ADR. Without it, `ph-build` treats the collision as a contradiction and halts
 - **Considered Options** — only when the rejected alternatives are worth remembering
 - **Consequences** — only when non-obvious downstream effects need to be called out
 
 ## Numbering
 
-Scan `docs/adr/` for the highest existing number and increment by one.
+When you write the file, scan `docs/adr/` for the highest existing number and increment by one. A deferred ADR keeps `NNNN` instead (see "Defer by default" in `SKILL.md`).
 
 ## When to offer an ADR
 

@@ -183,10 +183,16 @@ post a comment there that records what was decided.
 ### Agree on the words
 
 Grilling runs `domain-modeling` the whole time. When you and the agent agree on
-what a term means, the agent writes it to the repo's `CONTEXT.md` then, not at
-the end. Expect it to challenge a word you use that conflicts with the
-glossary. When a decision is hard to reverse, surprising without context, and
-the result of a real trade-off, the agent offers to record an ADR.
+what a term means, the agent words the glossary entry then, not at the end.
+Expect it to challenge a word you use that conflicts with the glossary. When a
+decision is hard to reverse, surprising without context, and the result of a
+real trade-off, the agent offers to record an ADR.
+
+The agent doesn't edit `CONTEXT.md` or the ADRs during the session. It keeps a
+list of pending [domain changes](../../CONTEXT.md#domain-change) and writes them
+onto the spec or the tickets, and `ph-build` applies them in the pull request
+for the work. To have a change written during the session instead, ask for it.
+In a repo that has no `CONTEXT.md` yet, the agent writes the files right away.
 
 ### When the session ends
 

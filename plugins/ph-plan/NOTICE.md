@@ -52,6 +52,9 @@ reason this plugin exists, and the imported skills were reshaped around it:
 - `wayfinder` became `scout` and `setup-matt-pocock-skills` became
   `setup-ph-plan`.
 - The domain doc stays `CONTEXT.md`, where upstream uses `GLOSSARY.md`.
+- `domain-modeling` defers its writes by default. Upstream writes the glossary
+  and ADRs during the session; here the text goes into a `## Domain changes`
+  section on the ticket, and `ph-build` applies it.
 - Companion files that upstream keeps beside `SKILL.md` live in each skill's
   `references/` directory here, under their upstream filenames. That covers
   `domain-modeling`, `improve-codebase-architecture`, `prototype`,
